@@ -1,0 +1,128 @@
+version: 1.0.0
+status: FROZEN_BEFORE_ASSOCIATION_MODELS
+primary_analysis: complete_case
+missing_data_sensitivity: outcome_specific_multiple_imputation
+primary_exposures:
+- fpc_svy_z1
+- fpc_svy_z2
+- fpc_svy_z3
+- fpc_svy_z4
+outcomes:
+  total_fat: DXDTOPF_percentage_points
+  trunk_fat: DXDTRPF_percentage_points
+encoding:
+  age:
+    variable: RIDEXAGM/12
+    spline: natural spline, 3 df
+    knots:
+    - 14.25
+    - 16.9166667
+    boundary_knots:
+    - 12.0
+    - 19.9166667
+  sex:
+    variable: RIAGENDR
+    levels:
+      '1': Male
+      '2': Female
+    reference: Male
+  race_ethnicity:
+    variable: RIDRETH1
+    levels:
+    - Mexican American
+    - Other Hispanic
+    - Non-Hispanic White
+    - Non-Hispanic Black
+    - Other or multiracial
+    reference: Non-Hispanic White
+    note: RIDRETH3 unavailable in pooled public DEMO G/H
+  pir:
+    variable: INDFMPIR
+    form: linear continuous
+    valid_range:
+    - 0.0
+    - 5.0
+  household_education:
+    variable: max valid DMDHREDU/DMDHSEDU
+    levels:
+    - Less than 9th grade
+    - 9th-11th grade
+    - High school/GED
+    - Some college/AA
+    - College graduate or above
+    model_form: five-level indicator; ordered meaning retained, no linear-trend assumption
+    reference: High school/GED
+  season:
+    variable: RIDEXMON
+    levels:
+      '1': Nov-Apr
+      '2': May-Oct
+    reference: Nov-Apr
+  cycle:
+    levels:
+      G: 2011-2012
+      H: 2013-2014
+    reference: 2011-2012
+primary_formula: outcome ~ fpc_svy_z1 + fpc_svy_z2 + fpc_svy_z3 + fpc_svy_z4 + ns(age_years_exam,
+  knots=frozen, Boundary.knots=frozen)*sex_f + race_f + INDFMPIR + household_education_f
+  + season_f + cycle_f
+forbidden_adjustments:
+- BMI
+- BMI-z
+- waist
+- waist-height ratio
+- sleep duration
+- MVPA
+- total activity
+- GMM profile
+survey:
+  full_mec_n: 19151.0
+  weight: WTMEC4YR
+  ids: SDMVPSU
+  strata: SDMVSTRA
+  nest: yes
+  lonely_psu: adjust
+  domain_subset_after_design: yes
+multiple_imputation:
+  m: 40.0
+  maxit: 20.0
+  base_seed: 2.0260814e+07
+  domains:
+    total_fat: domain_total_fat
+    trunk_fat: domain_trunk_fat
+  imputed_variables:
+    INDFMPIR: predictive mean matching, donors=5
+    household_education_f: proportional-odds logistic
+    BMXBMI: predictive mean matching auxiliary
+    BMXWAIST: predictive mean matching auxiliary
+  never_imputed:
+  - DXA outcomes
+  - PAX trajectory
+  - fPC scores
+  - survey design variables
+  - age
+  - sex
+  - race/ethnicity
+  - season
+  - cycle
+  predictors:
+  - log MEC weight
+  - strata
+  - PSU code
+  - age
+  - sex
+  - race/ethnicity
+  - season
+  - cycle
+  - BMXBMI
+  - BMXWAIST
+  - fPC1-fPC4
+  - outcome
+  scope: impute within each observed-outcome domain; insert completed covariates back
+    into full MEC frame before svydesign and domain subset
+  pooling: Rubin rules; MI is sensitivity analysis
+multiplicity:
+  joint_fpc_tests_across_two_outcomes: Holm
+  component_fpc_tests_across_8_estimates: Benjamini-Hochberg FDR
+  confidence_intervals: unadjusted 95%
+interpretation: cross-sectional association only

@@ -1,0 +1,5 @@
+outcome,exposure_original,three_metric_n,outcome_valid,cc_n,all4_common_n,missing_covariates,excluded_missing_share
+total_fat,1830,1810,1614,1483,1460,131,16
+trunk_fat,1830,1810,1652,1517,1460,135,16
+fmi,1830,1810,1612,1481,1460,131,16
+almi,1830,1810,1620,1488,1460,132,16

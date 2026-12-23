@@ -1,0 +1,79 @@
+version: 1.0.0
+status: FROZEN_BEFORE_GMM_DXA_ASSOCIATION
+role:
+  primary_manuscript_evidence: continuous_fpc_models
+  gmm_evidence: secondary_visual_translation_only
+  causal_language: prohibited
+upstream:
+  exposure_freeze: config/exposure_freeze.yml
+  domain_manifest: results/qc/stage5_domains/stage5_domain_manifest.yml
+  covariate_contract: config/stage6_covariate_mi_contract.yml
+  continuous_fpc_manifest: results/qc/stage7_primary_models/stage7_primary_model_manifest.yml
+  enhanced_gmm_audit: results/qc/stage5_gmm_stability_v2/stage5_gmm_enhanced_audit_summary.json
+exposure:
+  source: original outcome-blind frozen assignments
+  classes: 3
+  covariance_model: VVE
+  reference_profile_id: 2
+  labels:
+    1: low_amplitude_late_timed
+    2: intermediate_amplitude_earlier_timed
+    3: high_amplitude_later_timed
+  never_replace_with_enhanced_post_outcome_fit: true
+outcomes:
+  total_fat:
+    variable: DXDTOPF
+    domain: domain_total_fat
+    complete_case_domain: domain_total_fat_cc
+  trunk_fat:
+    variable: DXDTRPF
+    domain: domain_trunk_fat
+    complete_case_domain: domain_trunk_fat_cc
+  scale: percentage_points
+analyses:
+  modal_complete_case:
+    role: main_GMM_secondary_analysis
+    exposure: maximum_posterior_frozen_class
+  modal_pmax_ge_070:
+    role: classification_certainty_sensitivity
+    exposure: maximum_posterior_frozen_class
+    threshold_inclusive: 0.70
+  posterior_probability_soft:
+    role: deterministic_classification_uncertainty_sensitivity
+    exposure: posterior_1_and_posterior_3_with_profile_2_omitted
+    interpretation: linear posterior-membership regression; pure-profile margins are sensitivity estimands
+  pseudo_class:
+    role: stochastic_classification_uncertainty_sensitivity
+    draws: 200
+    seed: 2026081701
+    pooling: Rubin scalar pooling and approximate multivariate D1 Wald F
+    note: does not include uncertainty in estimated GMM parameters
+covariates:
+  formula: ns(age_years_exam, frozen knots and boundaries)*sex_f + race_f + INDFMPIR + household_education_f + season_f + cycle_f
+  same_as_continuous_fpc_primary: true
+  forbidden_adjustments: [fpc_svy_z1, fpc_svy_z2, fpc_svy_z3, fpc_svy_z4, BMI, BMI-z, waist, waist-height_ratio, sleep_duration, MVPA, total_activity]
+survey:
+  full_mec_design_first: true
+  weight: WTMEC4YR
+  ids: SDMVPSU
+  strata: SDMVSTRA
+  nest: true
+  lonely_psu: adjust
+estimands:
+  - global_profile_Wald_F
+  - survey_standardized_adjusted_profile_means
+  - all_pairwise_percentage_point_differences
+  - differences_from_frozen_reference_profile
+multiplicity:
+  global_tests_across_two_outcomes_within_analysis: Holm
+  three_pairwise_differences_within_outcome_and_analysis: Holm
+  confidence_intervals: unadjusted_95_percent
+support_gates:
+  minimum_unweighted_n_per_profile_in_modal_complete_case: 50
+  minimum_survey_weighted_fraction_per_profile_in_modal_complete_case: 0.03
+  positive_residual_design_df: true
+  full_rank_model_matrix: true
+outputs:
+  directory: results/qc/stage11_gmm_dxa_secondary
+  table_prefix: tableS_gmm_dxa
+  derived_directory: data_derived/stage11_gmm_dxa_secondary

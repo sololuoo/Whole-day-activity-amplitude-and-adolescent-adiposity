@@ -1,0 +1,5 @@
+﻿outcome,scenario,model,term,tau,contrast,n,estimate,lower_95,upper_95,p_raw,p_BH,p_holm,family,m,source,source_row
+total_fat,,,cycle_f2013-2014:S,,,1483,-1.32016063889023,-2.34004240611085,-0.300278871669604,0.0168063226640935,0.033612645328187,0.0504189679922805,bridge_SHARE_cycle :: all,4,daily_peak_share_bridge_20261104/results/share_cycle_interactions.csv,1
+trunk_fat,,,cycle_f2013-2014:S,,,1517,-1.06844054172514,-2.43814380740561,0.30126272395532,0.111451172328298,0.111451172328298,0.111451172328298,bridge_SHARE_cycle :: all,4,daily_peak_share_bridge_20261104/results/share_cycle_interactions.csv,2
+fmi,,,cycle_f2013-2014:S,,,1481,-0.828566458409119,-1.38315311309911,-0.273979803719128,0.00813058856995603,0.03252235427982412,0.03252235427982412,bridge_SHARE_cycle :: all,4,daily_peak_share_bridge_20261104/results/share_cycle_interactions.csv,3
+almi,,,cycle_f2013-2014:S,,,1488,-0.214286207850799,-0.409957327036805,-0.0186150886647935,0.0351429567611343,0.0468572756815124,0.0702859135222686,bridge_SHARE_cycle :: all,4,daily_peak_share_bridge_20261104/results/share_cycle_interactions.csv,4

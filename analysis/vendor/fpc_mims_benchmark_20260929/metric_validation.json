@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "n": 1830,
+  "days": 11781,
+  "minimum_valid_days": 4,
+  "minimum_valid_minutes": 1200,
+  "peak60_definition": "top60 nonconsecutive valid minute values per day; equally averaged across frozen valid days"
+}

@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "scope": "Aggregate multiplicity reconciliation, source mapping, key table and lineage audit; no model refitting",
+  "records": 966,
+  "families": 135,
+  "R_adjustment_max_abs_difference": {
+    "BH": 5.551115123125783e-16,
+    "Holm": 4.996003610813204e-16
+  },
+  "tolerance": 1e-10,
+  "source_mapping_rows_checked": 966,
+  "source_numeric_and_identity_fields_checked": {
+    "estimate": 318,
+    "se": 290,
+    "lower_95": 522,
+    "upper_95": 522,
+    "n": 522,
+    "df": 352,
+    "scenario": 396,
+    "outcome": 738,
+    "model": 316,
+    "term": 270,
+    "comparison": 118,
+    "test": 28,
+    "tau": 18,
+    "contrast": 6,
+    "numerator_df": 188,
+    "denominator_df": 188,
+    "exposure": 30,
+    "residual_df": 198,
+    "n_model": 116,
+    "n_domain": 68,
+    "analysis": 152,
+    "profile_a": 48,
+    "profile_b": 48
+  },
+  "registry_sizes_and_rejection_counts_checked": 135,
+  "no_duplicate_source_row_within_family": true,
+  "original_historical_scope_labels_checked": [
+    "Daily_Peak_RCS_new4",
+    "bodycomp_fPC_p_holm2",
+    "bodycomp_fPC_p_holm4",
+    "bodycomp_p_bh4",
+    "bodycomp_p_bh8",
+    "original_GMM_pairwise"
+  ],
+  "source_hashes_checked": 47,
+  "all_source_hashes_unchanged": true,
+  "main_DPS_table_cross_export_cells_checked": 60,
+  "all_ledger_linked_table_cells_checked": 3860,
+  "historical84_records": 168,
+  "historical84_missing_rawP_with_input1_retained": 0,
+  "issues": [],
+  "R_script": "independent_validate_adjustments.R",
+  "Python_script": "independent_validate_sources.py",
+  "previous_review_source_hashes_checked": 35,
+  "all_previous_review_source_hashes_unchanged": true,
+  "cycle_n_derivation_checked": {
+    "code_shared_complete_case_mask": true,
+    "n_by_outcome": {
+      "total_fat": 1483,
+      "trunk_fat": 1517,
+      "fmi": 1481,
+      "almi": 1488
+    },
+    "analysis_R_sha256": "93f7c2a91f01c3213d0a4f807112fa56537978d668181e786626a025eee3e921",
+    "sample_flow_sha256": "1fa0ff1f031a7f6a88dab3e89970ee1708f6a58619782bfa5a325be601b29c1e"
+  }
+}

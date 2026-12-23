@@ -1,0 +1,56 @@
+version: 1.0.0
+status: FROZEN_BEFORE_SELECTION_WEIGHTED_OUTCOME_MODELS
+target_population: NHANES 2011-2014 MEC participants aged 144-239 months
+factorization: Pr(valid PAX trajectory | baseline covariates) multiplied by Pr(valid
+  outcome | valid PAX trajectory, baseline covariates, frozen fPC1-fPC4)
+stage1_response: exposure_eligible
+stage2_responses:
+  total_fat: domain_total_fat
+  trunk_fat: domain_trunk_fat
+baseline_predictors:
+- age_years_exam linear
+- sex
+- RIDRETH1
+- INDFMPIR linear
+- five-level household education
+- season
+- cycle
+- BMXBMI linear
+- BMXWAIST linear
+stage2_additional_predictors:
+- fpc_svy_z1
+- fpc_svy_z2
+- fpc_svy_z3
+- fpc_svy_z4
+propensity_estimation: survey-weighted quasibinomial logistic regression; 40 covariate
+  imputations; participant probability averaged across imputations
+predictor_missing_data:
+  m: 40.0
+  maxit: 20.0
+  methods:
+    INDFMPIR: pmm donors=5
+    household_education: polr
+    BMXBMI: pmm donors=5
+    BMXWAIST: pmm donors=5
+  never_imputed:
+  - selection responses
+  - DXA values
+  - PAX trajectory
+  - fPC scores
+  - design variables
+  note: cycle omitted from MICE predictor matrix because cycle is exactly encoded
+    by cycle-specific SDMVSTRA; cycle remains explicit in propensity regressions
+stabilization: marginal survey-weighted stage-specific response probabilities
+truncation: 1st and 99th unweighted percentiles of the stabilized selection factor
+  within each outcome domain; truncate before multiplying WTMEC4YR
+primary_selection_sensitivity: selection-weighted complete-case continuous-fPC outcome
+  model
+combined_sensitivity: selection-weighted 40-fold covariate-MI outcome model; estimated
+  propensity weights treated as fixed
+limitations:
+- MAR/selection exchangeability conditional on measured predictors
+- positivity
+- fixed estimated weights do not propagate propensity-model uncertainty
+- cannot recover selection on unmeasured DXA exclusion reasons
+gmm_used: no
+random_seed: 2.0260815e+07

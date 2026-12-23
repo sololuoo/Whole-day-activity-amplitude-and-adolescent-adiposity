@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.Rhistory
+.RData
+.Rproj.user/
+*.xpt
+*.XPT
+*.rds
+*.RDS
+*.parquet
+study_config.json
+checkpoint_config.json
+.env
+/publication*/
+/raw_data/
+/private_derived/

@@ -1,0 +1,65 @@
+version: 1
+branch: submission-integration-table1-figure3
+integration_scope:
+  table1: Main-text Table 1, survey-weighted characteristics of the frozen exposure-discovery
+    cohort
+  figure3: Main-text Figure 3, primary fPC-DXA associations with sex-specific estimates
+    as subordinate evidence
+  gmm_table3: Supplementary material; final Supplementary Table number assigned during
+    global S1-S8 assembly
+figure_contract:
+  core_conclusion: Continuous rest-activity dimensions are associated with DXA adiposity,
+    while sex-interaction tests do not support clear heterogeneity.
+  archetype: quantitative grid
+  backend: R
+  final_width_mm: 183
+  final_height_mm: 126
+  panel_a: Complete-case primary fPC1-fPC4 estimates for total and trunk fat, with
+    95% CIs, component BH-FDR P values, and outcome-level Holm-adjusted joint P values.
+  panel_b: Sex-specific complete-case slopes with 95% CIs and outcome-level Holm-adjusted
+    four-df interaction P values; visually subordinate to panel a.
+  hero_evidence: Frozen complete-case primary estimates from Table 2
+  validation_evidence: Frozen complete-case sex-specific slopes and joint interaction
+    tests
+  source_data: results/manuscript_integration/v1/figure3_source_data.csv
+expected:
+  full_mec_n: 19151
+  design_df: 32
+  exposure_n: 1830
+  profile_counts:
+    high_amplitude_later_timed: 265
+    intermediate_amplitude_earlier_timed: 1236
+    low_amplitude_late_timed: 329
+  outcome_domains:
+    total_fat: 1630
+    trunk_fat: 1668
+input_sha256:
+  data_derived/stage6_covariates_mi/mec_stage6_encoded_frame.rds: 8f696ba315598965e85c2c725930766730de3863f78cb6339541afa76bd71c12
+  data_derived/curve_stage3/pax_person_curve_qc.csv: 0d54d7278b2911e90704d02c8df768ca02553384ede8471456bcff63303d08bf
+  results/tables/table2_primary_fpca_models.csv: e32fe725bf7ac1e7278b2ee47b47f196618da50abe618d5e8f568ad0b7848372
+  results/tables/table2_primary_fpca_joint_tests.csv: d7d26b40a106b27175facd4d9a7b35a0547aeb54f642d666579b0aed94ccc3bd
+  results/tables/sex_interaction_models.csv: c103f3146dfa9afbe838412a58a77d604420ebca524bd5a6712ce91f5097c1f4
+  results/tables/sex_interaction_joint_tests.csv: 9823eb9c475a12137dbd5d74667e0638c51e69ded485d2ba58019355171b6052
+  results/tables/sex_marginal_slopes.csv: 824f40e2a9e70429fd209f1d8945ca9c25778338610104167e9c3bab59281d38
+  results/tables/tableS_gmm_dxa_adjusted_means.csv: cb93b389cb2e54fead9fcedfc1ef49e22ca4bdfec4798ac66ab58d1c45cede2a
+  results/tables/tableS_gmm_dxa_global_tests.csv: d3205b4109cb8d5bc48cffb83ef0eaf818bb10d363314f7377a633583cd9e010
+  results/tables/tableS_gmm_dxa_pairwise_differences.csv: 48fa5de73e759efeb67258f06e25152bb818f0846e5053d0e289d25af32723f4
+  results/tables/tableS_gmm_dxa_reference_contrasts.csv: b24800bdb96f4818ab88eff7baefe00258c31aa740a1db6e1d6eb16c32546667
+outputs:
+- results/manuscript_integration/v1/table1_weighted_characteristics.csv
+- results/manuscript_integration/v1/table1_weighted_characteristics_source.csv
+- results/manuscript_integration/v1/table1_metadata.json
+- results/manuscript_integration/v1/table1_caption_and_notes.md
+- results/manuscript_integration/v1/figure3_source_data.csv
+- results/manuscript_integration/v1/figure3_legend.md
+- results/manuscript_integration/v1/figure3_contract.yml
+- results/manuscript_integration/v1/gmm_table3_placement.yml
+- figures/manuscript_integration/v1/figure3_primary_fpc_dxa.pdf
+- figures/manuscript_integration/v1/figure3_primary_fpc_dxa.svg
+- figures/manuscript_integration/v1/figure3_primary_fpc_dxa.png
+- figures/manuscript_integration/v1/figure3_primary_fpc_dxa.tiff
+ridreth3_rebuild:
+  corrected_on: '2026-08-27'
+  variable: RIDRETH3
+  categories: 6
+  isolated_project_root: @CORE_STAGE@

@@ -1,0 +1,32 @@
+{
+  "frozen_before_candidate_outcome_models": true,
+  "association": {
+    "method": "BH",
+    "main_bh_q": 0.05,
+    "minimum_residual_design_df": 10
+  },
+  "cycle_stability": {
+    "scalar_min_ratio": 0.25,
+    "circular_min_cosine": 0.5,
+    "circular_max_norm_ratio": 4.0,
+    "interaction_bh_q": 0.05
+  },
+  "prediction": {
+    "folds": 5,
+    "repeats": 50,
+    "rmse_improvement_fraction": 0.8,
+    "minimum_mean_delta_cv_r2": 0.005,
+    "mean_delta_mae_maximum": 0.0
+  },
+  "claims": {
+    "causal": false,
+    "external_replication": false,
+    "intervention_translation": false
+  },
+  "candidate_universe": {
+    "units": 54,
+    "degrees_of_freedom": 56,
+    "status": "frozen_before_candidate_outcome_models"
+  },
+  "stage5_decision_sha256": "974c0ff402c23fd48f2b0fe2adc0c8678237ce0478f9bf8c27044e7f1e410f8f"
+}

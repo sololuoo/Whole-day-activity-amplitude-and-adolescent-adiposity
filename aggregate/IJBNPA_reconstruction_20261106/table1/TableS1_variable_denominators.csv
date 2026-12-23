@@ -1,0 +1,97 @@
+domain,variable,label,n_available,n_not_available,weighted_denominator
+exposure_1810,age_years_exam,"Age, years",1810,0,22733662.5801775
+exposure_1810,INDFMPIR,Family income-to-poverty ratio,1679,131,21498438.3861235
+exposure_1810,daily_mims,"Daily MIMS, units/day",1810,0,22733662.5801775
+exposure_1810,peak60_mims,"Peak-60 MIMS, units/min",1810,0,22733662.5801775
+exposure_1810,share,"SHARE30, fraction",1810,0,22733662.5801775
+exposure_1810,valid_days,Valid accelerometer days,1810,0,22733662.5801775
+exposure_1810,mean_wake,Eligible awake minutes/day,1810,0,22733662.5801775
+exposure_1810,DXDTOPF,"Total body fat, %",1614,196,20396271.3868335
+exposure_1810,DXDTRPF,"Trunk fat, %",1652,158,21032875.351193
+exposure_1810,fmi,"Fat mass index, kg/m2",1612,198,20386871.417755
+exposure_1810,almi,"Appendicular lean mass index, kg/m2",1620,190,20470760.8364325
+exposure_1810,sex_f,Sex,1810,0,22733662.5801775
+exposure_1810,race_f,Race and ethnicity,1810,0,22733662.5801775
+exposure_1810,household_education_f,Household education,1777,33,22401565.506051
+exposure_1810,season_f,Examination season,1810,0,22733662.5801775
+exposure_1810,cycle_f,NHANES cycle,1810,0,22733662.5801775
+total_fat_CC,age_years_exam,"Age, years",1483,0,19114818.359479
+total_fat_CC,INDFMPIR,Family income-to-poverty ratio,1483,0,19114818.359479
+total_fat_CC,daily_mims,"Daily MIMS, units/day",1483,0,19114818.359479
+total_fat_CC,peak60_mims,"Peak-60 MIMS, units/min",1483,0,19114818.359479
+total_fat_CC,share,"SHARE30, fraction",1483,0,19114818.359479
+total_fat_CC,valid_days,Valid accelerometer days,1483,0,19114818.359479
+total_fat_CC,mean_wake,Eligible awake minutes/day,1483,0,19114818.359479
+total_fat_CC,DXDTOPF,"Total body fat, %",1483,0,19114818.359479
+total_fat_CC,DXDTRPF,"Trunk fat, %",1466,17,18968443.077828
+total_fat_CC,fmi,"Fat mass index, kg/m2",1481,2,19105418.3904005
+total_fat_CC,almi,"Appendicular lean mass index, kg/m2",1477,6,19035062.0796315
+total_fat_CC,sex_f,Sex,1483,0,19114818.359479
+total_fat_CC,race_f,Race and ethnicity,1483,0,19114818.359479
+total_fat_CC,household_education_f,Household education,1483,0,19114818.359479
+total_fat_CC,season_f,Examination season,1483,0,19114818.359479
+total_fat_CC,cycle_f,NHANES cycle,1483,0,19114818.359479
+trunk_fat_CC,age_years_exam,"Age, years",1517,0,19707414.75556
+trunk_fat_CC,INDFMPIR,Family income-to-poverty ratio,1517,0,19707414.75556
+trunk_fat_CC,daily_mims,"Daily MIMS, units/day",1517,0,19707414.75556
+trunk_fat_CC,peak60_mims,"Peak-60 MIMS, units/min",1517,0,19707414.75556
+trunk_fat_CC,share,"SHARE30, fraction",1517,0,19707414.75556
+trunk_fat_CC,valid_days,Valid accelerometer days,1517,0,19707414.75556
+trunk_fat_CC,mean_wake,Eligible awake minutes/day,1517,0,19707414.75556
+trunk_fat_CC,DXDTOPF,"Total body fat, %",1466,51,18968443.077828
+trunk_fat_CC,DXDTRPF,"Trunk fat, %",1517,0,19707414.75556
+trunk_fat_CC,fmi,"Fat mass index, kg/m2",1464,53,18959043.1087495
+trunk_fat_CC,almi,"Appendicular lean mass index, kg/m2",1471,46,19038221.249799
+trunk_fat_CC,sex_f,Sex,1517,0,19707414.75556
+trunk_fat_CC,race_f,Race and ethnicity,1517,0,19707414.75556
+trunk_fat_CC,household_education_f,Household education,1517,0,19707414.75556
+trunk_fat_CC,season_f,Examination season,1517,0,19707414.75556
+trunk_fat_CC,cycle_f,NHANES cycle,1517,0,19707414.75556
+fmi_CC,age_years_exam,"Age, years",1481,0,19105418.3904005
+fmi_CC,INDFMPIR,Family income-to-poverty ratio,1481,0,19105418.3904005
+fmi_CC,daily_mims,"Daily MIMS, units/day",1481,0,19105418.3904005
+fmi_CC,peak60_mims,"Peak-60 MIMS, units/min",1481,0,19105418.3904005
+fmi_CC,share,"SHARE30, fraction",1481,0,19105418.3904005
+fmi_CC,valid_days,Valid accelerometer days,1481,0,19105418.3904005
+fmi_CC,mean_wake,Eligible awake minutes/day,1481,0,19105418.3904005
+fmi_CC,DXDTOPF,"Total body fat, %",1481,0,19105418.3904005
+fmi_CC,DXDTRPF,"Trunk fat, %",1464,17,18959043.1087495
+fmi_CC,fmi,"Fat mass index, kg/m2",1481,0,19105418.3904005
+fmi_CC,almi,"Appendicular lean mass index, kg/m2",1477,4,19035062.0796315
+fmi_CC,sex_f,Sex,1481,0,19105418.3904005
+fmi_CC,race_f,Race and ethnicity,1481,0,19105418.3904005
+fmi_CC,household_education_f,Household education,1481,0,19105418.3904005
+fmi_CC,season_f,Examination season,1481,0,19105418.3904005
+fmi_CC,cycle_f,NHANES cycle,1481,0,19105418.3904005
+almi_CC,age_years_exam,"Age, years",1488,0,19184596.53145
+almi_CC,INDFMPIR,Family income-to-poverty ratio,1488,0,19184596.53145
+almi_CC,daily_mims,"Daily MIMS, units/day",1488,0,19184596.53145
+almi_CC,peak60_mims,"Peak-60 MIMS, units/min",1488,0,19184596.53145
+almi_CC,share,"SHARE30, fraction",1488,0,19184596.53145
+almi_CC,valid_days,Valid accelerometer days,1488,0,19184596.53145
+almi_CC,mean_wake,Eligible awake minutes/day,1488,0,19184596.53145
+almi_CC,DXDTOPF,"Total body fat, %",1477,11,19035062.0796315
+almi_CC,DXDTRPF,"Trunk fat, %",1471,17,19038221.249799
+almi_CC,fmi,"Fat mass index, kg/m2",1477,11,19035062.0796315
+almi_CC,almi,"Appendicular lean mass index, kg/m2",1488,0,19184596.53145
+almi_CC,sex_f,Sex,1488,0,19184596.53145
+almi_CC,race_f,Race and ethnicity,1488,0,19184596.53145
+almi_CC,household_education_f,Household education,1488,0,19184596.53145
+almi_CC,season_f,Examination season,1488,0,19184596.53145
+almi_CC,cycle_f,NHANES cycle,1488,0,19184596.53145
+all4_common,age_years_exam,"Age, years",1460,0,18888686.7979805
+all4_common,INDFMPIR,Family income-to-poverty ratio,1460,0,18888686.7979805
+all4_common,daily_mims,"Daily MIMS, units/day",1460,0,18888686.7979805
+all4_common,peak60_mims,"Peak-60 MIMS, units/min",1460,0,18888686.7979805
+all4_common,share,"SHARE30, fraction",1460,0,18888686.7979805
+all4_common,valid_days,Valid accelerometer days,1460,0,18888686.7979805
+all4_common,mean_wake,Eligible awake minutes/day,1460,0,18888686.7979805
+all4_common,DXDTOPF,"Total body fat, %",1460,0,18888686.7979805
+all4_common,DXDTRPF,"Trunk fat, %",1460,0,18888686.7979805
+all4_common,fmi,"Fat mass index, kg/m2",1460,0,18888686.7979805
+all4_common,almi,"Appendicular lean mass index, kg/m2",1460,0,18888686.7979805
+all4_common,sex_f,Sex,1460,0,18888686.7979805
+all4_common,race_f,Race and ethnicity,1460,0,18888686.7979805
+all4_common,household_education_f,Household education,1460,0,18888686.7979805
+all4_common,season_f,Examination season,1460,0,18888686.7979805
+all4_common,cycle_f,NHANES cycle,1460,0,18888686.7979805

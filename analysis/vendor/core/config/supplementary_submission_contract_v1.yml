@@ -1,0 +1,22 @@
+contract_version: 1
+status: frozen_submission_assembly
+supplementary_tables: [S1, S2, S3, S4, S5, S6, S7, S8]
+mapping_file: config/supplementary_S1_S8_map_v1.csv
+output_root: results/manuscript_integration/supplementary_v1
+figure_output_root: figures/manuscript_integration/supplementary_v1
+manuscript_output_root: results/manuscript_integration/manuscript_text_v1
+main_evidence_chain:
+  tables: [Table 1, Table 2]
+  figures: [Figure 1, Figure 2, Figure 3]
+  gmm_role: visualization_and_interpretation_only
+  gmm_dxa_placement: Supplementary Table S5
+  stage14_forest_placement: Supplementary Figure S8
+expected_documents:
+  - results/manuscript_integration/supplementary_v1/Supplementary_Tables_S1-S8_index.md
+  - results/manuscript_integration/supplementary_v1/supplementary_file_manifest.csv
+  - results/manuscript_integration/manuscript_text_v1/terminology_ledger.md
+  - results/manuscript_integration/manuscript_text_v1/result_allocation_and_crossrefs.md
+  - results/manuscript_integration/manuscript_text_v1/abstract_results_crossrefs_draft.md
+  - figures/manuscript_integration/supplementary_v1/Figure_S8_secondary_outcome_forest.pdf
+  - figures/manuscript_integration/supplementary_v1/Figure_S8_secondary_outcome_forest.svg
+  - figures/manuscript_integration/supplementary_v1/Figure_S8_secondary_outcome_forest.png

@@ -1,0 +1,48 @@
+{
+  "edition": "BMC Public Health",
+  "date": "2026-12-02",
+  "scope": "Frozen aggregate results, selected manuscript statistics, computational interfaces and publication generation. No participant-level models were refitted for this edition.",
+  "prior_english_source_archive_sha256": "aa9380f35de1e4e5143ca02929a5d4a7a9e48c8381eb74546fe8a5cd6294e2f4",
+  "aggregate_CSV_files_byte_identical_to_prior_release": 71,
+  "public_XPT_manifest_matches_24_core_and_2_regional_reference_hashes": true,
+  "raw_XPT_files_reaccessed_for_this_edition": false,
+  "core_original_Python_tests_passed": 27,
+  "portable_interface_tests_passed": 2,
+  "core_computational_commands": 76,
+  "from_raw_stages": 19,
+  "resume_frozen_stages": 19,
+  "checkpoint_branch_keys_checked": [
+    "core",
+    "benchmark",
+    "body",
+    "shape",
+    "quantile",
+    "share",
+    "bridge"
+  ],
+  "Python_sources_parsed": 74,
+  "R_sources_parsed": 178,
+  "selected_manuscript_numeric_checks": 79,
+  "aggregate_replay": {
+    "matched": true,
+    "tests": 966,
+    "fields_compared": 13524,
+    "max_abs_numeric_difference": 0.0,
+    "differences": []
+  },
+  "families": 135,
+  "primary_full_model_BH_below_0_05": 0,
+  "first_clean_directory_publication_render": "PASS",
+  "source_hash_policy": "Original scientific input hashes are retained; figure rendering code and added helpers have separate edition identities.",
+  "publication_environment": {
+    "Python": "3.12.16",
+    "R": "4.4.3",
+    "packages": {
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5",
+      "Pillow": "13.0.0"
+    }
+  },
+  "verification_boundary": "The final release ZIP is independently extracted and rendered after this record is frozen. Its receipt and file-level comparison are supplied to the authors outside the upload files.",
+  "historical_analysis_records": "Other validation records retain checks performed in the original study environment and identify branches that reused checkpoints."
+}

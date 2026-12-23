@@ -1,0 +1,98 @@
+[
+  {
+    "file": "DEMO_G.XPT",
+    "sha256": "eaf0525d1952626885af3e935415a1f66ad62c18698080e7354789c125af252d"
+  },
+  {
+    "file": "DEMO_H.XPT",
+    "sha256": "f8f0cbb3085a323d4cde22349b164878fea1e64dbc404e65b5815c7816b547d7"
+  },
+  {
+    "file": "PAXHD_G.XPT",
+    "sha256": "3b439c38e389c41245202301a33f14dd0942803449202f9c2514d10cb27390be"
+  },
+  {
+    "file": "PAXHD_H.XPT",
+    "sha256": "4a2d7b6a2f0b038ceaaf718bbb65ffeea62a31d1543b2b657458bc6b5127f7f9"
+  },
+  {
+    "file": "PAXMIN_G.XPT",
+    "sha256": "756324e202660e2c028f9f99a83e498333ac36b0364d3e0f5601b54daef213ee"
+  },
+  {
+    "file": "PAXMIN_H.XPT",
+    "sha256": "4b1aec371ebfca456ff2d386bc21444ddcb9ac06fdc8f13c3ed8589413d053bd"
+  },
+  {
+    "file": "DXX_G.XPT",
+    "sha256": "df4a9741ef55866ca039b0a01f55ab4d3dd55f83f4ee845ca03e8bfca9a65099"
+  },
+  {
+    "file": "DXX_H.XPT",
+    "sha256": "792ebf3791156367832a01be0c96286ef8da1f540a1d674077f5af12951e99e5"
+  },
+  {
+    "file": "BMX_G.XPT",
+    "sha256": "4814bfc3047ed400b9d43d285f8c3ea7c940ac6489404a9b699579715d158ec3"
+  },
+  {
+    "file": "BMX_H.XPT",
+    "sha256": "fd5e9fc6e6aab0a4aee6e699f51497bbc9b62101f7f43aee924c473e38fd9442"
+  },
+  {
+    "file": "DR1TOT_G.XPT",
+    "sha256": "d5589de4cd987eef86dd13b3b2bc3db9186ab80a87c96a3968421ddef9235c57"
+  },
+  {
+    "file": "DR1TOT_H.XPT",
+    "sha256": "4fc45d48cf8a4bdcca615efa895e7e05414ca4d549bd75c8115e06abcc86cdc3"
+  },
+  {
+    "file": "PAQ_G.XPT",
+    "sha256": "6b56874f6c3af191aebcb10316c028bc1ae1d4f89d0aafc00cc080c9f533b32a"
+  },
+  {
+    "file": "PAQ_H.XPT",
+    "sha256": "fa35acbb489594e8e55350f7402a12b5a607805c28ec16246929d33237bd3269"
+  },
+  {
+    "file": "SLQ_G.XPT",
+    "sha256": "11cc76894cf468f64b7f6f58b44852f2ce600d103ee154d8ca40e2ad7579b815"
+  },
+  {
+    "file": "SLQ_H.XPT",
+    "sha256": "2c69a2b2187eaeb035f249e2d492c4cce04de7fcc1d2802f3f677eb07f1ad6cc"
+  },
+  {
+    "file": "SMQ_G.XPT",
+    "sha256": "69f2375f036a815082b1e97110e79c505b91e0985c61696f8eaacf94828115dc"
+  },
+  {
+    "file": "SMQ_H.XPT",
+    "sha256": "86d74bb8842ce6d60350944417cbd3e9ee39dd5a9fa1bda33426f276b673861f"
+  },
+  {
+    "file": "SMQRTU_G.XPT",
+    "sha256": "b7637e038938b6fa20307a9356ae51fc1480a102038f541612201a1bcc187df3"
+  },
+  {
+    "file": "SMQRTU_H.XPT",
+    "sha256": "34760a95684ed788ba052b50ba0185e1a9e215aa4fb6ae55893d9ea302a1c558"
+  },
+  {
+    "file": "ALQ_G.XPT",
+    "sha256": "5f06ba3506f9d69cedffa0380ad0cecbc15df2d6d9b7a3644ac3e2678aaac5e5"
+  },
+  {
+    "file": "ALQ_H.XPT",
+    "sha256": "174e4dd21e05f81df8bc786a6e76253a2cdc07503cd7cde4c7dd1c1b9d3e3098"
+  },
+  {
+    "file": "RHQ_G.XPT",
+    "sha256": "2433723ab21c589d51a41811bde25723726c9e928f312505c4ffb06fa81281e0"
+  },
+  {
+    "file": "RHQ_H.XPT",
+    "sha256": "d8f2f2a8bacf3e8d260094ed5a4f974af05cd51865c2fffa1275d325ad46063d"
+  }
+]

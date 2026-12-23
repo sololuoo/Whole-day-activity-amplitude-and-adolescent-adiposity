@@ -1,0 +1,105 @@
+version: 1.0.0
+status: FROZEN_BEFORE_STAGE12_DXA_MODELS
+purpose: one-factor-at-a-time accelerometer-definition sensitivity package
+evidence_role:
+  primary: frozen four continuous fPCs from raw-MIMS primary analysis
+  sensitivity: frozen-loading projections from alternative trajectories
+  refitted_fpca: outcome-blind exposure stability diagnostic only
+  gmm_refitting: prohibited
+upstream_gates:
+  - 19_verify_exposure_freeze.R
+  - 23_verify_stage5_domain_freeze.R
+  - 25_verify_stage6_covariate_mi_freeze.R
+  - 28_validate_primary_fpc_models.R
+minute_definition:
+  standard: finite nonnegative PAXMTSM; PAXQFM=0; PAXPREDM in [1,2]
+  transition_exclusion: standard and PAXTRANM != 1
+unchanged_rules:
+  bin_minutes: 5
+  minimum_valid_minutes_per_day_bin: 4
+  minimum_contributing_days_per_person_bin: 2
+  expected_person_bins: 288
+  trajectory_aggregation: equal-weight mean of valid day-bin means
+  interpolation: circular linear only after eligibility is established
+  transform: raw MIMS
+  smoother: 9-basis unpenalized Fourier projection
+  retained_components: 4
+scenarios:
+  primary_reproduction:
+    valid_day_minutes: 1200
+    minimum_valid_days: 4
+    minimum_observed_bins: 274
+    maximum_interpolated_bins: 14
+    exclude_transition_minutes: false
+    role: deterministic positive control; not a sensitivity result
+  valid_day_18h:
+    valid_day_minutes: 1080
+    minimum_valid_days: 4
+    minimum_observed_bins: 274
+    maximum_interpolated_bins: 14
+    exclude_transition_minutes: false
+  minimum_days_3:
+    valid_day_minutes: 1200
+    minimum_valid_days: 3
+    minimum_observed_bins: 274
+    maximum_interpolated_bins: 14
+    exclude_transition_minutes: false
+  minimum_days_5:
+    valid_day_minutes: 1200
+    minimum_valid_days: 5
+    minimum_observed_bins: 274
+    maximum_interpolated_bins: 14
+    exclude_transition_minutes: false
+  completeness_90:
+    valid_day_minutes: 1200
+    minimum_valid_days: 4
+    minimum_observed_bins: 260
+    maximum_interpolated_bins: 28
+    exclude_transition_minutes: false
+  complete_no_interpolation:
+    valid_day_minutes: 1200
+    minimum_valid_days: 4
+    minimum_observed_bins: 288
+    maximum_interpolated_bins: 0
+    exclude_transition_minutes: false
+  exclude_transition:
+    valid_day_minutes: 1200
+    minimum_valid_days: 4
+    minimum_observed_bins: 274
+    maximum_interpolated_bins: 14
+    exclude_transition_minutes: true
+fpca_policy:
+  association_scores: project alternative smoothed trajectories onto frozen primary mean and oriented loadings
+  standardization: frozen survey-weighted mean and SD of primary raw scores
+  diagnostic_refit: unweighted fPCA within each alternative cohort, aligned to frozen loadings by optimal absolute correlation
+  outcome_blinding: alternative trajectories and refitted fPCA cannot read DXA
+association_models:
+  outcomes: [total_fat, trunk_fat]
+  formula: alternative frozen-projection fPC1-fPC4 + frozen primary covariate formula
+  survey_design: construct on complete MEC frame then subset to alternative outcome-specific complete-case domain
+  weight: WTMEC4YR
+  ids: SDMVPSU
+  strata: SDMVSTRA
+  lonely_psu: adjust
+  joint_tests: design-based four-fPC Wald F
+  multiplicity:
+    joint_two_outcomes_within_scenario: Holm
+    eight_component_tests_within_scenario: Benjamini-Hochberg FDR
+validation_gates:
+  primary_curve_key_exact_match: true
+  primary_curve_max_absolute_error: 1.0e-10
+  primary_score_max_absolute_error: 1.0e-8
+  primary_model_max_absolute_coefficient_error: 1.0e-8
+  unique_cycle_seqn_per_scenario: true
+  finite_nonnegative_288_point_curves: true
+  positive_design_and_residual_df: true
+reporting:
+  retain_all_scenarios_and_both_outcomes: true
+  no_significance_based_selection: true
+  effect_estimates_and_confidence_intervals_primary: true
+  causal_language: prohibited
+random_seed: 2026081702
+outputs:
+  derived_directory: data_derived/stage12_accelerometer_sensitivity
+  qc_directory: results/qc/stage12_accelerometer_sensitivity
+  table_prefix: sensitivity_accelerometer

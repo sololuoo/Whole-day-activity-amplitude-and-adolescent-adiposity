@@ -1,0 +1,338 @@
+{
+  "generated_utc": "2026-11-21T10:16:10.235964+00:00",
+  "scope": "portable code verification and explicitly bounded reruns, not a claim that every historical model was newly refitted",
+  "individual_data_retrieved": false,
+  "raw_core_smoke": {
+    "scope": "scientific stages through 70, original scientific rules unchanged",
+    "stages": {
+      "00_environment_check.R": {
+        "status": "EXECUTED_PASS",
+        "script": "00_environment_check.R",
+        "command": [
+          "Rscript",
+          "checkpoint_run/raw_smoke/stages/core/scripts/00_environment_check.R",
+          "checkpoint_run/raw_smoke/stages/core"
+        ]
+      },
+      "01_raw_data_audit.R": {
+        "status": "EXECUTED_PASS",
+        "script": "01_raw_data_audit.R",
+        "command": [
+          "Rscript",
+          "checkpoint_run/raw_smoke/stages/core/scripts/01_raw_data_audit.R",
+          "checkpoint_run/raw_smoke/stages/core"
+        ]
+      },
+      "02_build_mec_frame.R": {
+        "status": "EXECUTED_PASS",
+        "script": "02_build_mec_frame.R",
+        "command": [
+          "Rscript",
+          "checkpoint_run/raw_smoke/stages/core/scripts/02_build_mec_frame.R",
+          "checkpoint_run/raw_smoke/stages/core"
+        ]
+      },
+      "90_validate_stage01.R": {
+        "status": "EXECUTED_PASS",
+        "script": "90_validate_stage01.R",
+        "command": [
+          "Rscript",
+          "checkpoint_run/raw_smoke/stages/core/scripts/90_validate_stage01.R",
+          "checkpoint_run/raw_smoke/stages/core"
+        ]
+      },
+      "03_finalize_stage01.R": {
+        "status": "EXECUTED_PASS",
+        "script": "03_finalize_stage01.R",
+        "command": [
+          "Rscript",
+          "checkpoint_run/raw_smoke/stages/core/scripts/03_finalize_stage01.R",
+          "checkpoint_run/raw_smoke/stages/core"
+        ]
+      },
+      "04_write_renv_lock.R": {
+        "status": "EXECUTED_PASS",
+        "script": "04_write_renv_lock.R",
+        "command": [
+          "Rscript",
+          "checkpoint_run/raw_smoke/stages/core/scripts/04_write_renv_lock.R",
+          "checkpoint_run/raw_smoke/stages/core"
+        ]
+      },
+      "05_export_adolescent_ids.R": {
+        "status": "EXECUTED_PASS",
+        "script": "05_export_adolescent_ids.R",
+        "command": [
+          "Rscript",
+          "checkpoint_run/raw_smoke/stages/core/scripts/05_export_adolescent_ids.R",
+          "checkpoint_run/raw_smoke/stages/core"
+        ]
+      }
+    },
+    "tests": {
+      "original_python_tests": "PASS",
+      "original_RIDRETH3_contract": "PASS"
+    }
+  },
+  "raw_reference_validation": {
+    "scope": "original public raw XPT byte identity; independent of generated object serialization",
+    "reference_files": 24,
+    "verified": 24,
+    "missing": [],
+    "mismatch": [],
+    "status": "PASS",
+    "reference_file": "raw_input_reference_sha256.json"
+  },
+  "SHARE30_minutes_reconstruction": {
+    "source": "original top_share kernel; strict across-day mean",
+    "exposure_n": 1830,
+    "share_finite_n": 1810,
+    "valid_days": 11781,
+    "participant_data_remain_server_only": true
+  },
+  "SHARE30_frozen_value_comparison": {
+    "status": "PASS",
+    "full_n": 19151,
+    "exposure_n": 1830,
+    "share_finite_n": 1810,
+    "definition": "original kernel and frozen valid-day definition",
+    "no_outcome_fit": true,
+    "frozen_share_max_abs_difference": 9.7145e-17,
+    "frozen_validity_identical": true
+  },
+  "portable_replay_stages": {
+    "core_full_rebuild": {
+      "status": "REUSED_FROZEN",
+      "root": "@CORE_STAGE@",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:17.982774+00:00"
+    },
+    "benchmark": {
+      "status": "EXECUTED_PASS",
+      "started": "2026-11-21T09:38:29.170360+00:00",
+      "log": "checkpoint_run/portable_replay/logs/benchmark.log",
+      "finished": "2026-11-21T09:39:51.250684+00:00",
+      "outputs": [
+        {
+          "path": "checkpoint_run/portable_replay/stages/fpc_mims_benchmark_20260929/private_derived/benchmark_model_objects.rds",
+          "sha256": "9d5770b46fde41215ef3861ec32f64f7565f0fba1d088786cb95a61a80326701"
+        }
+      ]
+    },
+    "body_A": {
+      "status": "EXECUTED_PASS",
+      "started": "2026-11-21T09:39:51.279697+00:00",
+      "log": "checkpoint_run/portable_replay/logs/body_A.log",
+      "finished": "2026-11-21T09:40:14.928276+00:00",
+      "outputs": [
+        {
+          "path": "checkpoint_run/portable_replay/stages/bodycomp_extension_20261005/private_derived/stageA.rds",
+          "sha256": "268592d0a34355d634935b0a32fc929fcc3f2305d019de619de5ddb21c315c9b"
+        }
+      ]
+    },
+    "body_B": {
+      "status": "EXECUTED_PASS",
+      "started": "2026-11-21T09:40:15.057139+00:00",
+      "log": "checkpoint_run/portable_replay/logs/body_B.log",
+      "finished": "2026-11-21T09:40:38.654270+00:00",
+      "outputs": [
+        {
+          "path": "checkpoint_run/portable_replay/stages/bodycomp_extension_20261005/private_derived/stageB.rds",
+          "sha256": "13ff3e51069150839bbe7b02c12bffed12e8769d385f8614f33cb3d5f5ad55f4"
+        }
+      ]
+    },
+    "body_sensitivity_A": {
+      "status": "EXECUTED_PASS",
+      "started": "2026-11-21T09:42:43.917221+00:00",
+      "log": "checkpoint_run/portable_replay/logs/body_sensitivity_A.log",
+      "finished": "2026-11-21T09:52:57.886558+00:00",
+      "outputs": []
+    },
+    "body_sensitivity_B": {
+      "status": "EXECUTED_PASS",
+      "started": "2026-11-21T09:52:57.887316+00:00",
+      "log": "checkpoint_run/portable_replay/logs/body_sensitivity_B.log",
+      "finished": "2026-11-21T10:04:01.050629+00:00",
+      "outputs": []
+    },
+    "body_metadata": {
+      "status": "EXECUTED_PASS",
+      "started": "2026-11-21T10:04:01.051370+00:00",
+      "log": "checkpoint_run/portable_replay/logs/body_metadata.log",
+      "finished": "2026-11-21T10:04:02.023275+00:00",
+      "outputs": [
+        {
+          "path": "checkpoint_run/portable_replay/stages/bodycomp_extension_20261005/results/nonlinearity_adjusted.csv",
+          "sha256": "12acdb5f84b8e06b4d89107314d0ced641ad44ae9e15264d89ea60cb1191ec2f"
+        }
+      ]
+    },
+    "body_regional_corrected": {
+      "status": "EXECUTED_PASS",
+      "started": "2026-11-21T10:04:02.024307+00:00",
+      "log": "checkpoint_run/portable_replay/logs/body_regional_corrected.log",
+      "finished": "2026-11-21T10:14:10.362357+00:00",
+      "outputs": []
+    },
+    "body_validation": {
+      "status": "EXECUTED_PASS",
+      "started": "2026-11-21T10:15:17.982961+00:00",
+      "log": "checkpoint_run/portable_replay/logs/body_validation.log",
+      "finished": "2026-11-21T10:15:18.406824+00:00",
+      "outputs": [
+        {
+          "path": "checkpoint_run/portable_replay/stages/bodycomp_extension_20261005/results/PORTABLE_SCIENTIFIC_VALIDATION.json",
+          "sha256": "e90851c00c95e7b8ec718da8232e3e2942d6803ac68867259b371b59b460f6b0"
+        }
+      ]
+    },
+    "shape_metrics": {
+      "status": "REUSED_FROZEN",
+      "root": "@STAGE_ROOT@/mims_shape_rcs_20261007",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:18.407582+00:00"
+    },
+    "shape_models": {
+      "status": "REUSED_FROZEN",
+      "root": "@STAGE_ROOT@/mims_shape_rcs_20261007",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:18.407835+00:00"
+    },
+    "shape_MI": {
+      "status": "REUSED_FROZEN",
+      "root": "@STAGE_ROOT@/mims_shape_rcs_20261007",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:18.408393+00:00"
+    },
+    "quantile_primary": {
+      "status": "REUSED_FROZEN",
+      "root": "@STAGE_ROOT@/mims_fmi_quantile_20261007",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:18.408579+00:00"
+    },
+    "quantile_MI": {
+      "status": "REUSED_FROZEN",
+      "root": "@STAGE_ROOT@/mims_fmi_quantile_20261007",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:18.408795+00:00"
+    },
+    "share_minutes": {
+      "status": "REUSED_FROZEN",
+      "root": "checkpoint_run/share_rebuild_private",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:18.409013+00:00"
+    },
+    "bridge_primary": {
+      "status": "REUSED_FROZEN",
+      "root": "@STAGE_ROOT@/daily_peak_share_bridge_20261104",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:18.409224+00:00"
+    },
+    "bridge_MI": {
+      "status": "REUSED_FROZEN",
+      "root": "@STAGE_ROOT@/daily_peak_share_bridge_20261104",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:18.409416+00:00"
+    },
+    "bridge_CV": {
+      "status": "REUSED_FROZEN",
+      "root": "@STAGE_ROOT@/daily_peak_share_bridge_20261104",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:18.409618+00:00"
+    },
+    "bridge_interpretation": {
+      "status": "REUSED_FROZEN",
+      "root": "@STAGE_ROOT@/daily_peak_share_bridge_20261104",
+      "missing": [],
+      "scope": "not newly refitted",
+      "checked": "2026-11-21T10:15:18.409819+00:00"
+    }
+  },
+  "portable_replay_current_status": "REQUESTED_STAGES_COMPLETE",
+  "active_stages": [],
+  "failed_stages": [],
+  "excluded_full_raw_reruns": [
+    "core stages after exported adolescent IDs in this smoke; raw-to-minute replay documented separately by parent",
+    "shape and quantile long branches retained frozen in configured resume mode",
+    "historical candidate and bridge/Table1 reruns documented separately by parent"
+  ],
+  "run_ids": {
+    "share": "20261121T093242Z-ad0d21a2",
+    "initial_setup_failure_preserved": "20261121T093644Z-c97117e2",
+    "benchmark_body_primary": "20261121T093821Z-19d0ee74",
+    "body_MI_and_regional": "20261121T094236Z-89167dd5",
+    "core_smoke": "20261121T095654Z-a053dd96",
+    "core_tests_and_resume": "20261121T100229Z-f4e18b67",
+    "final_scientific_validation_and_reuse_registry": "20261121T101509Z-156687ac"
+  },
+  "warning_scope": "Original mice logged events and optional lme4/Matrix ABI warning retained in server logs; no package replacement or participant export in this task. Compare aggregate values before publication.",
+  "python_test_count": 27,
+  "core_independent_validation_summary": {
+    "stage0_status": "PASS",
+    "stage1_status": "PASS",
+    "independent_validation": "16/16 PASS",
+    "full_mec_n": "19151",
+    "adolescent_primary_n": "2636",
+    "survey_degrees_freedom": "32"
+  },
+  "original_synthetic_tests": {
+    "status": "PASS",
+    "tests": [
+      {
+        "name": "benchmark_metrics",
+        "status": "PASS",
+        "exit_code": 0,
+        "scope": "original synthetic tests, no participant input"
+      },
+      {
+        "name": "benchmark_models",
+        "status": "PASS",
+        "exit_code": 0,
+        "scope": "original synthetic tests, no participant input"
+      },
+      {
+        "name": "body_units",
+        "status": "PASS",
+        "exit_code": 0,
+        "scope": "original synthetic tests, no participant input"
+      },
+      {
+        "name": "body_cycle_join",
+        "status": "PASS",
+        "exit_code": 0,
+        "scope": "original synthetic tests, no participant input"
+      },
+      {
+        "name": "shape_kernel",
+        "status": "PASS",
+        "exit_code": 0,
+        "scope": "original synthetic tests, no participant input"
+      },
+      {
+        "name": "shape_RCS",
+        "status": "PASS",
+        "exit_code": 0,
+        "scope": "original synthetic tests, no participant input"
+      }
+    ]
+  },
+  "body_original_scientific_validation": {
+    "status": "PASS",
+    "scope": "original body scientific validation assertions; figure QA supplied separately",
+    "original_hashes_unchanged": true,
+    "all_model_rank_and_df_pass": true,
+    "compatible_MI_m": 40
+  }
+}

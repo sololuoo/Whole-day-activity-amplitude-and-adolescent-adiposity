@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "numeric_agreement": true,
+  "imputed_datasets": 160,
+  "models_recomputed": 640,
+  "max_absolute_differences": {
+    "coefficient": 1.0462741784067475e-12,
+    "within_covariance": 3.4283687000424834e-13,
+    "between_covariance": 4.1527111610539791e-15,
+    "total_covariance": 3.4283687000424834e-13,
+    "pooled_coef": 7.1409544943890069e-13,
+    "ci": 7.780442956573097e-13,
+    "p": 1.8474111129762605e-13,
+    "df": 2.4868995751603507e-14,
+    "holm": 1.1768364061026659e-14
+  },
+  "method": "Independent weighted normal equations and full-frame PSU score covariance for all 640 MI fits, followed by independent Rubin and standard Barnard-Rubin finite-df calculations.",
+  "limitations": ["Uses saved imputed datasets; does not independently generate imputations", "Barnard-Rubin complete-data df uses survey model residual df; validity still relies on imputation assumptions and a finite-df approximation", "No causal, external validation or MAR assumption validation"]
+}

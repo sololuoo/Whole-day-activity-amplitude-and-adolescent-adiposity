@@ -1,0 +1,92 @@
+freeze_status: FROZEN_OUTCOME_BLIND
+freeze_date: '2026-08-27'
+analysis_code_git_commit: 96f713634058ef7ca5c7352da6edc8a2a98b714f
+random_seed: 20260812
+cohort:
+  'n': 1830
+  age_primary: RIDEXAGM 144-239 months
+  curve_points: 288
+pax_rules:
+  valid_status_codes:
+  - '1'
+  - '2'
+  valid_qc_value: 0
+  minimum_mims: 0
+  valid_day_minutes: 1200
+  minimum_valid_days: 4
+  bin_minutes: 5
+  minimum_valid_minutes_per_bin: 4
+  minimum_contributing_days_per_person_bin: 2
+  expected_bins_per_day: 288
+  minimum_observed_person_bins: 274
+  maximum_circularly_interpolated_bins: 14
+  exclude_transition_minutes_primary: no
+  dry_run_per_cycle: 10
+fpca:
+  primary_transform: raw MIMS
+  primary_basis: 9
+  primary_smoothing: unpenalized least-squares Fourier projection (low-rank regularization)
+  sensitivity: 25-basis Fourier with second-derivative penalty selected by pooled
+    GCV; 7/11 unpenalized basis checks
+  retained_components: 4
+  variance_explained:
+    high_amplitude: 0.4262252
+    early_activity_window: 0.2469238
+    early_activity_peak: 0.083072
+    prolonged_activity_reduced_rest: 0.0704866
+  cumulative_variance: 0.8267075
+  direction_labels:
+    fPC1: high_amplitude
+    fPC2: early_activity_window
+    fPC3: early_activity_peak
+    fPC4: prolonged_activity_reduced_rest
+  yeung_positive_control:
+    reference:
+    - 0.428
+    - 0.244
+    - 0.083
+    - 0.071
+    observed:
+    - 0.4262252
+    - 0.2469238
+    - 0.083072
+    - 0.0704866
+  independent_eigen_loading_correlation:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  basis_sensitivity_min_loading_correlation: 0.9512302
+  basis_sensitivity_min_score_correlation: 0.9712946
+  log1p_is_different_estimand: yes
+gmm:
+  classes: 3
+  covariance_model: VVE
+  bic: -20314.1181812
+  median_psu_bootstrap_ari: 0.7477721
+  q025_psu_bootstrap_ari: 0.1318263
+  mean_max_posterior: 0.8537148
+  normalized_entropy: 0.6683042
+  posterior_pseudoclass_median_ari: 0.6022422
+  labels:
+    '1': low_amplitude_late_timed
+    '2': intermediate_amplitude_earlier_timed
+    '3': high_amplitude_later_timed
+  reference_profile_id: 2
+  profile_unweighted_fraction:
+    '1': 0.1797814
+    '2': 0.6754098
+    '3': 0.1448087
+  profile_weighted_fraction:
+    '1': 0.1910134
+    '2': 0.6701356
+    '3': 0.138851
+integrity:
+  dxa_fields_seen: no
+  extreme_curves_excluded: no
+  sha256:
+    stage3_curve: 2d094564f80c9cc79af60e316145eb869fb7f079a3cf38d2149b2a133a34c283
+    fpca_objects: 7fd8dc944e15be9763a5e16b639d2834ece461b0a6c599b6c722af2cea411731
+    fpca_scores: 3d277a686b57407f9c0eef5911efc06a4875a4841413929daf9ec2ff36140524
+    gmm_objects: f42c6b92d1e847727cd835f9fe7eae5f96c11292df1edb895ad972e44084d023
+    gmm_assignments: 6dfef3f7a6a9de1483f492536e391970f1d6c5216be1e3f2c41476ebbaa73126

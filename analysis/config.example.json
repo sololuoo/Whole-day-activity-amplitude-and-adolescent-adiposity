@@ -1,0 +1,11 @@
+{
+  "raw_root": "/path/to/public/NHANES_2011_2014_XPT",
+  "run_root": "/path/to/new/isolated/run",
+  "Rscript": "Rscript",
+  "python": "python",
+  "extra_r_library": "",
+  "frozen_roots": {},
+  "reuse_branches": [],
+  "historical_aggregate_root": "",
+  "threads": 2
+}

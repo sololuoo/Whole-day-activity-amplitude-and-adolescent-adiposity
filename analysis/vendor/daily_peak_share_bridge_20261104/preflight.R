@@ -1,0 +1,11 @@
+suppressPackageStartupMessages({library(survey);library(data.table);library(jsonlite)})
+a<-readRDS('@STAGE_ROOT@/bodycomp_extension_20261005/private_derived/stageA.rds')
+b<-readRDS('@SHARE30_FRAME@')
+key<-function(x)paste(x$cycle,x$SEQN)
+stopifnot(!anyDuplicated(key(a$f)),!anyDuplicated(key(b)),setequal(key(a$f),key(b)))
+ix<-match(key(a$f),key(b));b<-b[ix,]
+print(list(a_rows=nrow(a$f),b_rows=nrow(b),columns=intersect(c('TAIL_SHARE30_raw','mean_wake','valid_days','quantity_z','M60_z','intensity_gradient_z','DAY_SD_M60_raw'),names(b)),source_C=a$C))
+for(v in c('TAIL_SHARE30_raw','mean_wake','valid_days','quantity_z','M60_z','intensity_gradient_z','DAY_SD_M60_raw'))if(v%in%names(b))cat(v,'finite exposure',sum(is.finite(b[[v]])&a$f$exposure_eligible),'\n')
+cat('SHARE outside P1 joint:',sum(is.finite(b$TAIL_SHARE30_raw)&!is.finite(b$intensity_gradient_z)&a$f$exposure_eligible),'\n')
+cat('Available packages\n');for(p in c('survey','mice','ggplot2','svglite','Cairo','jsonlite','data.table','splines'))cat(p,requireNamespace(p,quietly=TRUE),if(requireNamespace(p,quietly=TRUE))as.character(packageVersion(p))else'', '\n')
+print(names(a$models));cat('Frame columns\n');print(names(a$f))

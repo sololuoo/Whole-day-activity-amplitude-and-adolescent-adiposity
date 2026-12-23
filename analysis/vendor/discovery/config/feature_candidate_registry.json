@@ -1,0 +1,875 @@
+{
+  "registry_version": "2026-09-01-F0",
+  "status": "frozen_before_candidate_outcome_models",
+  "standardization": "pooled frozen exposure cohort; four-year MEC weights; outcome-blind",
+  "candidates": [
+    {
+      "candidate_id": "TAIL_M05",
+      "family": "tail",
+      "components": [
+        "TAIL_M05"
+      ],
+      "df": 1,
+      "formula": "M5",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_M05": "MIMS"
+      }
+    },
+    {
+      "candidate_id": "TAIL_M15",
+      "family": "tail",
+      "components": [
+        "TAIL_M15"
+      ],
+      "df": 1,
+      "formula": "M15",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_M15": "MIMS"
+      }
+    },
+    {
+      "candidate_id": "TAIL_M30",
+      "family": "tail",
+      "components": [
+        "TAIL_M30"
+      ],
+      "df": 1,
+      "formula": "M30",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_M30": "MIMS"
+      }
+    },
+    {
+      "candidate_id": "TAIL_M120",
+      "family": "tail",
+      "components": [
+        "TAIL_M120"
+      ],
+      "df": 1,
+      "formula": "M120",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_M120": "MIMS"
+      }
+    },
+    {
+      "candidate_id": "TAIL_M240",
+      "family": "tail",
+      "components": [
+        "TAIL_M240"
+      ],
+      "df": 1,
+      "formula": "M240",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_M240": "MIMS"
+      }
+    },
+    {
+      "candidate_id": "TAIL_SHARE15",
+      "family": "tail",
+      "components": [
+        "TAIL_SHARE15"
+      ],
+      "df": 1,
+      "formula": "sum of MIMS in the most active 15 valid minutes divided by total daily MIMS",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_SHARE15": "proportion"
+      }
+    },
+    {
+      "candidate_id": "TAIL_SHARE30",
+      "family": "tail",
+      "components": [
+        "TAIL_SHARE30"
+      ],
+      "df": 1,
+      "formula": "sum of MIMS in the most active 30 valid minutes divided by total daily MIMS",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_SHARE30": "proportion"
+      }
+    },
+    {
+      "candidate_id": "TAIL_SHARE120",
+      "family": "tail",
+      "components": [
+        "TAIL_SHARE120"
+      ],
+      "df": 1,
+      "formula": "sum of MIMS in the most active 120 valid minutes divided by total daily MIMS",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_SHARE120": "proportion"
+      }
+    },
+    {
+      "candidate_id": "TAIL_LOGRATIO_M15_M120",
+      "family": "tail",
+      "components": [
+        "TAIL_LOGRATIO_M15_M120"
+      ],
+      "df": 1,
+      "formula": "log((M15+0.006)/(M120+0.006))",
+      "transform": "defined log ratio",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_LOGRATIO_M15_M120": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "TAIL_LOGRATIO_M30_M120",
+      "family": "tail",
+      "components": [
+        "TAIL_LOGRATIO_M30_M120"
+      ],
+      "df": 1,
+      "formula": "log((M30+0.006)/(M120+0.006))",
+      "transform": "defined log ratio",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_LOGRATIO_M30_M120": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "TAIL_LOGRATIO_P90_P50",
+      "family": "tail",
+      "components": [
+        "TAIL_LOGRATIO_P90_P50"
+      ],
+      "df": 1,
+      "formula": "log((P90_positive_MIMS+0.006)/(P50_positive_MIMS+0.006))",
+      "transform": "defined log ratio",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_LOGRATIO_P90_P50": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "TAIL_LOGRATIO_P95_P50",
+      "family": "tail",
+      "components": [
+        "TAIL_LOGRATIO_P95_P50"
+      ],
+      "df": 1,
+      "formula": "log((P95_positive_MIMS+0.006)/(P50_positive_MIMS+0.006))",
+      "transform": "defined log ratio",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TAIL_LOGRATIO_P95_P50": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "FRAG_MINUTES_T75",
+      "family": "fragmentation",
+      "components": [
+        "FRAG_MINUTES_T75"
+      ],
+      "df": 1,
+      "formula": "number of valid minutes with MIMS >= T75",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "FRAG_MINUTES_T75": "minutes/day"
+      }
+    },
+    {
+      "candidate_id": "FRAG_MINUTES_T90",
+      "family": "fragmentation",
+      "components": [
+        "FRAG_MINUTES_T90"
+      ],
+      "df": 1,
+      "formula": "number of valid minutes with MIMS >= T90",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "FRAG_MINUTES_T90": "minutes/day"
+      }
+    },
+    {
+      "candidate_id": "FRAG_BOUT_COUNT_T75",
+      "family": "fragmentation",
+      "components": [
+        "FRAG_BOUT_COUNT_T75"
+      ],
+      "df": 1,
+      "formula": "number of chronological valid-minute threshold bouts at T75",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "invalid minutes and clock gaps break bouts; required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "FRAG_BOUT_COUNT_T75": "counts/day"
+      }
+    },
+    {
+      "candidate_id": "FRAG_BOUT_COUNT_T90",
+      "family": "fragmentation",
+      "components": [
+        "FRAG_BOUT_COUNT_T90"
+      ],
+      "df": 1,
+      "formula": "number of chronological valid-minute threshold bouts at T90",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "invalid minutes and clock gaps break bouts; required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "FRAG_BOUT_COUNT_T90": "counts/day"
+      }
+    },
+    {
+      "candidate_id": "FRAG_MEAN_BOUT_T75",
+      "family": "fragmentation",
+      "components": [
+        "FRAG_MEAN_BOUT_T75"
+      ],
+      "df": 1,
+      "formula": "mean T75 threshold-bout duration in minutes; zero when no bout occurs",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "invalid minutes and clock gaps break bouts; required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "FRAG_MEAN_BOUT_T75": "minutes"
+      }
+    },
+    {
+      "candidate_id": "FRAG_MEAN_BOUT_T90",
+      "family": "fragmentation",
+      "components": [
+        "FRAG_MEAN_BOUT_T90"
+      ],
+      "df": 1,
+      "formula": "mean T90 threshold-bout duration in minutes; zero when no bout occurs",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "invalid minutes and clock gaps break bouts; required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "FRAG_MEAN_BOUT_T90": "minutes"
+      }
+    },
+    {
+      "candidate_id": "FRAG_MAX_BOUT_T75",
+      "family": "fragmentation",
+      "components": [
+        "FRAG_MAX_BOUT_T75"
+      ],
+      "df": 1,
+      "formula": "maximum T75 threshold-bout duration in minutes; zero when no bout occurs",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "invalid minutes and clock gaps break bouts; required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "FRAG_MAX_BOUT_T75": "minutes"
+      }
+    },
+    {
+      "candidate_id": "FRAG_MAX_BOUT_T90",
+      "family": "fragmentation",
+      "components": [
+        "FRAG_MAX_BOUT_T90"
+      ],
+      "df": 1,
+      "formula": "maximum T90 threshold-bout duration in minutes; zero when no bout occurs",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "invalid minutes and clock gaps break bouts; required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "FRAG_MAX_BOUT_T90": "minutes"
+      }
+    },
+    {
+      "candidate_id": "FRAG_TRANSITION_RATE_T75",
+      "family": "fragmentation",
+      "components": [
+        "FRAG_TRANSITION_RATE_T75"
+      ],
+      "df": 1,
+      "formula": "adjacent valid-minute T75 state changes divided by eligible adjacent valid-minute pairs",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "invalid minutes and clock gaps break adjacency; required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "FRAG_TRANSITION_RATE_T75": "proportion"
+      }
+    },
+    {
+      "candidate_id": "FRAG_TRANSITION_RATE_T90",
+      "family": "fragmentation",
+      "components": [
+        "FRAG_TRANSITION_RATE_T90"
+      ],
+      "df": 1,
+      "formula": "adjacent valid-minute T90 state changes divided by eligible adjacent valid-minute pairs",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "invalid minutes and clock gaps break adjacency; required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "FRAG_TRANSITION_RATE_T90": "proportion"
+      }
+    },
+    {
+      "candidate_id": "DIST_GINI_ALL",
+      "family": "distribution",
+      "components": [
+        "DIST_GINI_ALL"
+      ],
+      "df": 1,
+      "formula": "Gini coefficient across all non-negative valid-wake MIMS",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "DIST_GINI_ALL": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DIST_GINI_POS",
+      "family": "distribution",
+      "components": [
+        "DIST_GINI_POS"
+      ],
+      "df": 1,
+      "formula": "Gini coefficient across positive valid-wake MIMS",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "DIST_GINI_POS": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DIST_ENTROPY_CONTRIB",
+      "family": "distribution",
+      "components": [
+        "DIST_ENTROPY_CONTRIB"
+      ],
+      "df": 1,
+      "formula": "-sum(p log p)/log(n_positive), p=x(t)/sum_t x(t)",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "missing when fewer than four positive minutes",
+      "status": "registered",
+      "units": {
+        "DIST_ENTROPY_CONTRIB": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DIST_HHI_CONTRIB",
+      "family": "distribution",
+      "components": [
+        "DIST_HHI_CONTRIB"
+      ],
+      "df": 1,
+      "formula": "sum(p^2), p=x(t)/sum_t x(t)",
+      "transform": "log1p(1000*HHI)",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "DIST_HHI_CONTRIB": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DIST_ZERO_SHARE",
+      "family": "distribution",
+      "components": [
+        "DIST_ZERO_SHARE"
+      ],
+      "df": 1,
+      "formula": "zero-MIMS valid minutes divided by valid wake minutes",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "DIST_ZERO_SHARE": "proportion"
+      }
+    },
+    {
+      "candidate_id": "DIST_CV_POS",
+      "family": "distribution",
+      "components": [
+        "DIST_CV_POS"
+      ],
+      "df": 1,
+      "formula": "SD divided by mean among positive MIMS",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "DIST_CV_POS": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DIST_LOG_SKEW",
+      "family": "distribution",
+      "components": [
+        "DIST_LOG_SKEW"
+      ],
+      "df": 1,
+      "formula": "bias-corrected sample skewness of log1p(MIMS)",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires at least 20 positive minutes and non-zero variance",
+      "status": "registered",
+      "units": {
+        "DIST_LOG_SKEW": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DIST_LOG_KURT",
+      "family": "distribution",
+      "components": [
+        "DIST_LOG_KURT"
+      ],
+      "df": 1,
+      "formula": "excess bias-corrected sample kurtosis of log1p(MIMS)",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires at least 20 positive minutes and non-zero variance",
+      "status": "registered",
+      "units": {
+        "DIST_LOG_KURT": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DAY_CV_QUANTITY",
+      "family": "day_variability",
+      "components": [
+        "DAY_CV_QUANTITY"
+      ],
+      "df": 1,
+      "formula": "SD of daily mean MIMS divided by its mean",
+      "transform": "log1p",
+      "aggregation": "eligible daily metrics directly",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "DAY_CV_QUANTITY": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DAY_SD_GRADIENT",
+      "family": "day_variability",
+      "components": [
+        "DAY_SD_GRADIENT"
+      ],
+      "df": 1,
+      "formula": "SD of daily activity gradient",
+      "transform": "raw",
+      "aggregation": "eligible daily metrics directly",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "DAY_SD_GRADIENT": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DAY_SD_M60",
+      "family": "day_variability",
+      "components": [
+        "DAY_SD_M60"
+      ],
+      "df": 1,
+      "formula": "SD of daily M60",
+      "transform": "log1p",
+      "aggregation": "eligible daily metrics directly",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "DAY_SD_M60": "MIMS"
+      }
+    },
+    {
+      "candidate_id": "DAY_RANGE_QUANTITY_REL",
+      "family": "day_variability",
+      "components": [
+        "DAY_RANGE_QUANTITY_REL"
+      ],
+      "df": 1,
+      "formula": "(max-min) daily mean MIMS divided by participant mean",
+      "transform": "log1p",
+      "aggregation": "eligible daily metrics directly",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "DAY_RANGE_QUANTITY_REL": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DAY_SUCCESSIVE_DIFF_QUANTITY",
+      "family": "day_variability",
+      "components": [
+        "DAY_SUCCESSIVE_DIFF_QUANTITY"
+      ],
+      "df": 1,
+      "formula": "mean absolute difference in daily mean MIMS over consecutive monitored calendar days divided by participant mean",
+      "transform": "log1p",
+      "aggregation": "eligible daily metrics directly",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "DAY_SUCCESSIVE_DIFF_QUANTITY": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DAY_WEEKEND_DIFF_QUANTITY",
+      "family": "day_variability",
+      "components": [
+        "DAY_WEEKEND_DIFF_QUANTITY"
+      ],
+      "df": 1,
+      "formula": "weekend minus weekday mean daily Quantity",
+      "transform": "raw",
+      "aggregation": "eligible daily metrics directly",
+      "missing_rule": "requires at least one eligible weekday and one eligible weekend day",
+      "status": "registered",
+      "units": {
+        "DAY_WEEKEND_DIFF_QUANTITY": "MIMS"
+      }
+    },
+    {
+      "candidate_id": "DAY_WEEKEND_DIFF_GRADIENT",
+      "family": "day_variability",
+      "components": [
+        "DAY_WEEKEND_DIFF_GRADIENT"
+      ],
+      "df": 1,
+      "formula": "weekend minus weekday mean daily gradient",
+      "transform": "raw",
+      "aggregation": "eligible daily metrics directly",
+      "missing_rule": "requires at least one eligible weekday and one eligible weekend day",
+      "status": "registered",
+      "units": {
+        "DAY_WEEKEND_DIFF_GRADIENT": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "DAY_WEEKEND_DIFF_M60",
+      "family": "day_variability",
+      "components": [
+        "DAY_WEEKEND_DIFF_M60"
+      ],
+      "df": 1,
+      "formula": "weekend minus weekday mean daily M60",
+      "transform": "raw",
+      "aggregation": "eligible daily metrics directly",
+      "missing_rule": "requires at least one eligible weekday and one eligible weekend day",
+      "status": "registered",
+      "units": {
+        "DAY_WEEKEND_DIFF_M60": "MIMS"
+      }
+    },
+    {
+      "candidate_id": "TIME_SHARE_00_06",
+      "family": "fixed_time",
+      "components": [
+        "TIME_SHARE_00_06"
+      ],
+      "df": 1,
+      "formula": "activity contribution from 00:00–05:59 divided by total daily MIMS",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=180 valid wake minutes in every required six-hour window",
+      "status": "registered",
+      "units": {
+        "TIME_SHARE_00_06": "proportion"
+      }
+    },
+    {
+      "candidate_id": "TIME_SHARE_06_12",
+      "family": "fixed_time",
+      "components": [
+        "TIME_SHARE_06_12"
+      ],
+      "df": 1,
+      "formula": "activity contribution from 06:00–11:59 divided by total daily MIMS",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=180 valid wake minutes in every required six-hour window",
+      "status": "registered",
+      "units": {
+        "TIME_SHARE_06_12": "proportion"
+      }
+    },
+    {
+      "candidate_id": "TIME_SHARE_12_18",
+      "family": "fixed_time",
+      "components": [
+        "TIME_SHARE_12_18"
+      ],
+      "df": 1,
+      "formula": "activity contribution from 12:00–17:59 divided by total daily MIMS",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=180 valid wake minutes in every required six-hour window",
+      "status": "registered",
+      "units": {
+        "TIME_SHARE_12_18": "proportion"
+      }
+    },
+    {
+      "candidate_id": "TIME_SHARE_18_24",
+      "family": "fixed_time",
+      "components": [
+        "TIME_SHARE_18_24"
+      ],
+      "df": 1,
+      "formula": "activity contribution from 18:00–23:59 divided by total daily MIMS",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=180 valid wake minutes in every required six-hour window",
+      "status": "registered",
+      "units": {
+        "TIME_SHARE_18_24": "proportion"
+      }
+    },
+    {
+      "candidate_id": "TIME_CONCENTRATION",
+      "family": "fixed_time",
+      "components": [
+        "TIME_CONCENTRATION"
+      ],
+      "df": 1,
+      "formula": "resultant length of activity-weighted clock-time unit vectors",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TIME_CONCENTRATION": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "TIME_ACROPHASE",
+      "family": "fixed_time",
+      "components": [
+        "TIME_ACROPHASE_SIN",
+        "TIME_ACROPHASE_COS"
+      ],
+      "df": 2,
+      "formula": "sine and cosine of activity-weighted circular mean clock time",
+      "transform": "two-component block",
+      "aggregation": "daily equal-weight mean; components standardized separately",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TIME_ACROPHASE_SIN": "dimensionless",
+        "TIME_ACROPHASE_COS": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "TIME_PEAK3H_PHASE",
+      "family": "fixed_time",
+      "components": [
+        "TIME_PEAK3H_PHASE_SIN",
+        "TIME_PEAK3H_PHASE_COS"
+      ],
+      "df": 2,
+      "formula": "sine and cosine of midpoint of clock-aligned three-hour window with maximum valid-minute-normalized MIMS",
+      "transform": "two-component block",
+      "aggregation": "daily equal-weight mean; components standardized separately",
+      "missing_rule": "required daily input missing makes person missing",
+      "status": "registered",
+      "units": {
+        "TIME_PEAK3H_PHASE_SIN": "dimensionless",
+        "TIME_PEAK3H_PHASE_COS": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "TIME_DAYPART_ENTROPY",
+      "family": "fixed_time",
+      "components": [
+        "TIME_DAYPART_ENTROPY"
+      ],
+      "df": 1,
+      "formula": "normalized entropy of the four six-hour activity shares",
+      "transform": "raw",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=180 valid wake minutes in every required six-hour window",
+      "status": "registered",
+      "units": {
+        "TIME_DAYPART_ENTROPY": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "SCALE_CV_05",
+      "family": "multiscale",
+      "components": [
+        "SCALE_CV_05"
+      ],
+      "df": 1,
+      "formula": "coefficient of variation of retained clock-aligned non-overlapping 5-minute block mean MIMS",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=20 retained blocks, >=80% valid wake minutes per block, and positive total block activity",
+      "status": "registered",
+      "units": {
+        "SCALE_CV_05": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "SCALE_CV_15",
+      "family": "multiscale",
+      "components": [
+        "SCALE_CV_15"
+      ],
+      "df": 1,
+      "formula": "coefficient of variation of retained clock-aligned non-overlapping 15-minute block mean MIMS",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=20 retained blocks, >=80% valid wake minutes per block, and positive total block activity",
+      "status": "registered",
+      "units": {
+        "SCALE_CV_15": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "SCALE_CV_30",
+      "family": "multiscale",
+      "components": [
+        "SCALE_CV_30"
+      ],
+      "df": 1,
+      "formula": "coefficient of variation of retained clock-aligned non-overlapping 30-minute block mean MIMS",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=20 retained blocks, >=80% valid wake minutes per block, and positive total block activity",
+      "status": "registered",
+      "units": {
+        "SCALE_CV_30": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "SCALE_CV_60",
+      "family": "multiscale",
+      "components": [
+        "SCALE_CV_60"
+      ],
+      "df": 1,
+      "formula": "coefficient of variation of retained clock-aligned non-overlapping 60-minute block mean MIMS",
+      "transform": "log1p",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=20 retained blocks, >=80% valid wake minutes per block, and positive total block activity",
+      "status": "registered",
+      "units": {
+        "SCALE_CV_60": "dimensionless"
+      }
+    },
+    {
+      "candidate_id": "SCALE_TOP10_05",
+      "family": "multiscale",
+      "components": [
+        "SCALE_TOP10_05"
+      ],
+      "df": 1,
+      "formula": "contribution of highest 10% of retained clock-aligned non-overlapping 5-minute block means to their sum",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=20 retained blocks, >=80% valid wake minutes per block, and positive total block activity",
+      "status": "registered",
+      "units": {
+        "SCALE_TOP10_05": "proportion"
+      }
+    },
+    {
+      "candidate_id": "SCALE_TOP10_15",
+      "family": "multiscale",
+      "components": [
+        "SCALE_TOP10_15"
+      ],
+      "df": 1,
+      "formula": "contribution of highest 10% of retained clock-aligned non-overlapping 15-minute block means to their sum",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=20 retained blocks, >=80% valid wake minutes per block, and positive total block activity",
+      "status": "registered",
+      "units": {
+        "SCALE_TOP10_15": "proportion"
+      }
+    },
+    {
+      "candidate_id": "SCALE_TOP10_30",
+      "family": "multiscale",
+      "components": [
+        "SCALE_TOP10_30"
+      ],
+      "df": 1,
+      "formula": "contribution of highest 10% of retained clock-aligned non-overlapping 30-minute block means to their sum",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=20 retained blocks, >=80% valid wake minutes per block, and positive total block activity",
+      "status": "registered",
+      "units": {
+        "SCALE_TOP10_30": "proportion"
+      }
+    },
+    {
+      "candidate_id": "SCALE_TOP10_60",
+      "family": "multiscale",
+      "components": [
+        "SCALE_TOP10_60"
+      ],
+      "df": 1,
+      "formula": "contribution of highest 10% of retained clock-aligned non-overlapping 60-minute block means to their sum",
+      "transform": "raw proportion",
+      "aggregation": "daily equal-weight mean",
+      "missing_rule": "requires >=20 retained blocks, >=80% valid wake minutes per block, and positive total block activity",
+      "status": "registered",
+      "units": {
+        "SCALE_TOP10_60": "proportion"
+      }
+    }
+  ]
+}

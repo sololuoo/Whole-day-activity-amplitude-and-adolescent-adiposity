@@ -1,0 +1,15 @@
+#!/usr/bin/env Rscript
+args<-commandArgs(trailingOnly=TRUE);root<-normalizePath(if(length(args))args[[1]]else".",mustWork=TRUE)
+suppressPackageStartupMessages({library(data.table);library(jsonlite)})
+res<-file.path(root,"results/stage13_weekday_weekend_metrics")
+man<-read_json(file.path(res,"stage13_validation_manifest.json"));stab<-fread(file.path(res,"weekday_weekend_fpca_stability.csv"));a<-fread(file.path(res,"fpc_traditional_metric_survey_associations.csv"));ta<-fread(file.path(res,"timing_metric_discontinuity_audit.csv"));cs<-fread(file.path(res,"survey_weighted_weekday_weekend_curves.csv"))
+top<-a[order(p_fdr_bh)][1:min(.N,20),.(metric,component,estimate_metric_sd,lower_95,upper_95,p_raw,p_fdr_bh,estimate_original_units)]
+semantic<-a[grepl("^overall_",metric)][order(component,-abs(estimate_metric_sd)),head(.SD,5),by=component][,.(component,metric,estimate_metric_sd,estimate_original_units,p_fdr_bh)]
+wd<-cs[period=="weekday"];we<-cs[period=="weekend"];de<-cs[period=="delta"]
+peak<-function(z)z$time_h[which.max(z$estimate)]
+decision<-if(man$status=="REVIEW_REQUIRED")"The weekday four-component solution met the stability criteria. The weekend solution did not. Weekend fPC3 and fPC4 were not interpreted as separate inferential exposures. The study used the overall continuous fPC scores for the primary exposure analyses and interpreted the weekday and weekend results as behavioural descriptors." else "The four-component weekday and weekend solutions met the prespecified stability criteria."
+lines<-c("# Weekday and weekend trajectories and conventional rhythm metrics","",sprintf("- Validation status: %s",man$status),sprintf("- Paired sample after linkage to the frozen scores: %d",man$paired_n),sprintf("- Rows of design-weighted fPC–metric coefficients: %d",man$association_rows),sprintf("- Peak times of the weighted mean weekday and weekend curves: %.2f h / %.2f h",peak(wd),peak(we)),sprintf("- Range of weekend minus weekday mean MIMS: %.3f to %.3f",min(de$estimate),max(de$estimate)),"","## Interpretation","",decision,"","## Stability of separate fPCA solutions","",paste(capture.output(print(stab)),collapse="\n"),"","## Five strongest behavioural correspondences for each overall fPC","",paste(capture.output(print(semantic)),collapse="\n"),"","## Behavioural correspondences ranked by FDR-adjusted P","",paste(capture.output(print(top)),collapse="\n"),"","## Circular-time discontinuity checks","",paste(capture.output(print(ta)),collapse="\n"),"","## Scope","","This stage uses activity measurements. The outcome models use the overall fPC scores. The weekday and weekend solutions assess stability, and the conventional metrics describe their behavioural correlates. Weekend interdaily stability requires two valid weekend days; a weekday–weekend difference does not estimate long-term individual stability precisely.")
+writeLines(lines,file.path(res,"stage13_completion_report.md"),useBytes=TRUE)
+fwrite(top,file.path(res,"top_fpc_behavioral_correspondence.csv"))
+fwrite(semantic,file.path(res,"fpc_behavioral_semantic_summary.csv"))
+cat("STAGE13_REPORT_PASS\n")

@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "n": 1494,
+  "B": 999,
+  "taus": [0.25, 0.5, 0.75],
+  "inference": "EXPLORATORY_DESIGN_BOOTSTRAP_SMALL_DF_APPROXIMATION",
+  "crossing_review_required": true,
+  "MC_review_required": false
+}

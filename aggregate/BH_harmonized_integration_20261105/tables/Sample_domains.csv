@@ -1,0 +1,14 @@
+branch,domain,n,interpretation
+original_fPC,exposure_eligible,1830,Historical fPC cohort; not interchangeable with current bridge reference
+bridge,three_summary_exposure_reference,1810,Reference domain for common standardization
+bridge,total_fat_complete_case,1483,Same participants across all eight activity subset models
+bridge,trunk_fat_complete_case,1517,Same participants across all eight activity subset models
+bridge,fmi_complete_case,1481,Same participants across all eight activity subset models
+bridge,almi_complete_case,1488,Same participants across all eight activity subset models
+bridge,four_outcome_common_complete_case,1460,Sensitivity rather than replacement of primary outcome domains
+bridge,total_fat_MI40,1614,Observed exposure and outcome; imputed covariates
+bridge,trunk_fat_MI40,1652,Observed exposure and outcome; imputed covariates
+bridge,fmi_MI40,1612,Observed exposure and outcome; imputed covariates
+bridge,almi_MI40,1620,Observed exposure and outcome; imputed covariates
+FMI_quantile,complete_case,1494,Earlier Daily plus Peak model without SHARE30; branch-specific scale
+FMI_quantile,MI40,1628,Corrected-scale approximate MI sensitivity without SHARE30

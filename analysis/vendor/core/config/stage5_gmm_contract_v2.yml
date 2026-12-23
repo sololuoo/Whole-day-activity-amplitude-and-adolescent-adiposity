@@ -1,0 +1,51 @@
+contract_status: LOCKED_BEFORE_ENHANCED_GMM_AUDIT
+purpose: outcome-blind enhanced stability audit of the previously frozen GMM translation layer
+authority:
+  primary_exposure: continuous_fpc1_to_fpc4
+  gmm_role: visualization_and_interpretation_only
+  original_outcome_blind_freeze_remains_authoritative: true
+input:
+  object: data_derived/stage4_exposure/stage4_fpca_objects.rds
+  columns: [fpc_gmm_z1, fpc_gmm_z2, fpc_gmm_z3, fpc_gmm_z4]
+  expected_n: 1830
+  forbidden_outcome_patterns: [DX, DXX, adipos, fat, trunk, android, gynoid, BMI, waist]
+candidates:
+  primary_G: [3, 4]
+  diagnostic_G: [2, 5]
+  covariance_models: [EII, VII, EEI, VEI, EVI, VVI, EEE, EVE, VEE, VVE, EEV, VEV, EVV, VVV]
+  candidate_random_starts: 20
+  bootstrap_random_starts: 3
+  psu_bootstrap_replicates: 200
+  bootstrap_success_fraction: 0.95
+gates:
+  min_unweighted_fraction: 0.05
+  min_unweighted_n: 50
+  min_survey_weighted_fraction: 0.03
+  min_mean_max_posterior: 0.70
+  min_covariance_eigenvalue: 1.0e-6
+  max_covariance_condition_number: 1.0e8
+  min_bootstrap_median_ari: 0.70
+  max_extreme_fpc_fraction_per_class: 0.10
+  extreme_fpc_definition: any_abs_standardized_fpc_gt_4
+  max_single_person_weight_share_within_class: 0.05
+  min_pairwise_fpc_centroid_distance: 0.50
+  shape_difference_any_of:
+    relative_mean_mims: 0.10
+    circular_timing_hours: 1.0
+    relative_amplitude: 0.02
+selection:
+  exclude_models_failing_any_gate: true
+  compare_by: BIC
+  bic_difference_indifference: 10
+  ari_difference_indifference: 0.05
+  prefer_G_if_indifferent: 3
+  no_eligible_primary_model_action: CANCEL_GMM_INFERENCE_RETAIN_CONTINUOUS_FPC
+  disagreement_with_original_freeze_action: STOP_NO_POST_OUTCOME_REFREEZE
+naming:
+  basis: trajectory_shape_only
+  prohibited: [healthy, unhealthy, obese, lean, high_fat, low_fat]
+reproducibility:
+  seed: 20260812
+  output_directory: results/qc/stage5_gmm_stability_v2
+  derived_directory: data_derived/stage5_gmm_stability_v2
+  never_overwrite_original_stage4_freeze: true

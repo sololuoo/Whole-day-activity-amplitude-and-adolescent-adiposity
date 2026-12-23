@@ -1,0 +1,13 @@
+outcome,exposure,p_raw,origin,p_bh12
+fmi,daily_mims_z,0.769828985485406,existing_bodycomp8,0.936062617218483
+fmi,peak60_mims_z,0.182217023583219,existing_bodycomp8,0.322263906904649
+almi,daily_mims_z,0.0256802588154433,existing_bodycomp8,0.30816310578532
+almi,peak60_mims_z,0.127444943462858,existing_bodycomp8,0.322263906904649
+logvat,daily_mims_z,0.187987279027712,existing_bodycomp8,0.322263906904649
+logvat,peak60_mims_z,0.251831162471481,existing_bodycomp8,0.377746743707222
+ag,daily_mims_z,0.140444171438633,existing_bodycomp8,0.322263906904649
+ag,peak60_mims_z,0.936062617218483,existing_bodycomp8,0.936062617218483
+total_fat,daily_mims_z,0.930923205971386,new_percentage4,0.936062617218483
+total_fat,peak60_mims_z,0.115893604353287,new_percentage4,0.322263906904649
+trunk_fat,daily_mims_z,0.900825391918666,new_percentage4,0.936062617218483
+trunk_fat,peak60_mims_z,0.113512770665948,new_percentage4,0.322263906904649

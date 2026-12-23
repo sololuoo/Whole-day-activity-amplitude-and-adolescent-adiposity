@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "domains": {
+    "exposure_1810": 1810,
+    "total_fat_CC": 1483,
+    "trunk_fat_CC": 1517,
+    "fmi_CC": 1481,
+    "almi_CC": 1488,
+    "all4_common": 1460
+  },
+  "summary_cells": 168,
+  "max_estimate_difference": 1.819e-12,
+  "max_se_difference": 2.8422e-14,
+  "source_hash_unchanged": true,
+  "rows_main": 28,
+  "individual_level_export": false
+}

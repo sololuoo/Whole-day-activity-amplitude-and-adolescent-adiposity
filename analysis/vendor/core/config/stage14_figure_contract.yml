@@ -1,0 +1,23 @@
+stage: 14
+frozen_on: "2026-08-24"
+core_conclusion: "Frozen continuous rest-activity fPC dimensions show outcome-specific associations across BMI-z, waist-to-height ratio, and obesity prevalence; these are secondary to DXA evidence."
+comparison_logic: "Rows are fPC1-fPC4; columns/outcome facets are BMI-z, WHtR, and obesity PR. The same colors, order, and labels are used everywhere."
+statistical_story: "Survey-weighted adjusted estimates with 95% confidence intervals; curves show adjusted marginal predictions over observed fPC ranges."
+layout:
+  main_width_mm: 183
+  base_font_pt: 7
+  panel_tag_pt: 8
+  minimum_line_pt: 0.35
+  minimum_point_pt: 3.5
+  height_rule: "derive from panels; target 130-190 mm for multi-panel figures"
+exports: [pdf, svg]
+preview: "R-rendered 300 dpi PNG for visual QA only"
+palette:
+  fPC1: "#0F4D92"
+  fPC2: "#42949E"
+  fPC3: "#9A4D8E"
+  fPC4: "#D27D50"
+accessibility:
+  - "do not rely on color alone: repeat fPC labels and use shapes or facets"
+  - "maintain adequate contrast on white"
+  - "avoid red-green contrasts"

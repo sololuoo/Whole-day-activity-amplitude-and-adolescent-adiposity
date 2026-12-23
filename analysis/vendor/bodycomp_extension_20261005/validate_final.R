@@ -1,0 +1,10 @@
+library(data.table);library(jsonlite)
+stopifnot(file.exists('results/stageA/COMPLETE'),file.exists('results/stageB/COMPLETE'))
+sha<-function(p)strsplit(system2('sha256sum',shQuote(p),stdout=TRUE),'[[:space:]]+')[[1]][1]
+ha<-fread('results/stageA/input_hashes.csv');hb<-fread('results/stageB/input_hashes.csv');stopifnot(identical(ha,hb),identical(ha$sha256,unname(vapply(ha$path,sha,character(1)))))
+key<-fread('results/key_conventional_effects_adjusted.csv');inc<-fread('results/key_fpc_increment_adjusted.csv');stopifnot(nrow(key)==12,nrow(inc)==6,all(is.finite(key$estimate)),all(key$lower_95<=key$estimate),all(key$estimate<=key$upper_95),all(key$p_bh12>=key$p_raw-1e-12),all(inc$p_holm6>=inc$p_raw-1e-12))
+for(s in c('A','B')){a<-fread(paste0('results/stage',s,'/model_audit.csv'));stopifnot(all(a$rank==a$columns),all(a$residual_df>0),all(a$condition<1e10));for(y in if(s=='A')c('fmi','almi')else c('logvat','ag')){z<-fread(paste0('results/stage',s,'/mi_model_audit_',y,'.csv'));stopifnot(all(z$rank==z$columns),all(z$key_pass),length(unique(z$imputation))==40,all(z$residual_df>0))}}
+for(y in c('logvat','ag')){co<-fread(paste0('results/corrected_condition_MI_coefficients_',y,'.csv'));stopifnot(identical(unique(co$outcome),y),all(is.finite(co$estimate)));a<-fread(paste0('results/corrected_condition_MI_audit_',y,'.csv'));stopifnot(all(a$key_pass),all(a$rank==a$columns),all(a$residual_df>0),length(unique(a$imputation))==40)}
+q<-fromJSON('figure_qa/SUMMARY.json');stopifnot(nrow(q)>=32,all(q$font_exit==0),all(q$collision_exit==0),all(q$minimum_effective_pt>=7))
+for(pdf in q$figure){stem<-sub('\\.pdf$','',pdf);stopifnot(file.exists(file.path('figures',paste0(stem,'.png'))),file.exists(file.path('figures',paste0(stem,'.svg'))))}
+write_json(list(status='PASS',original_hashes_unchanged=TRUE,primary_family_sizes=c(coefficients=12,increments=6),all_model_rank_and_df_pass=TRUE,compatible_mi_n=40,figure_count=nrow(q),minimum_font=min(q$minimum_effective_pt),pdf_collisions_fail=0,interpretation='Exploratory cross-sectional associations; no causal/mediation/validated predictive claims'), 'results/FINAL_VALIDATION.json',auto_unbox=TRUE,pretty=TRUE)

@@ -1,0 +1,7 @@
+profile_labels:
+  1: low_amplitude_late_timed
+  2: intermediate_amplitude_earlier_timed
+  3: high_amplitude_later_timed
+reference_profile_id: 2
+label_basis: outcome-blind survey-weighted trajectory amplitude and circular timing metrics
+prohibited_interpretation: do not use healthy/unhealthy labels or infer adiposity before outcome analysis

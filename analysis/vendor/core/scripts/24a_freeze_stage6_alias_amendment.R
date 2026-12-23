@@ -1,0 +1,22 @@
+#!/usr/bin/env Rscript
+args <- commandArgs(trailingOnly=TRUE)
+root <- normalizePath(if(length(args)) args[[1]] else ".",mustWork=TRUE)
+source(file.path(root,"scripts","stage4_utils.R"))
+suppressPackageStartupMessages({library(data.table);library(yaml)})
+model_manifest <- file.path(root,"results","qc","stage7_primary_models","stage7_primary_model_manifest.yml")
+if(file.exists(model_manifest)) stop("Cannot freeze a pre-model amendment after Stage 7 model manifest exists")
+event_path <- file.path(root,"results","qc","stage6_covariates_mi","stage6_mice_logged_events.csv")
+events <- fread(event_path)
+if(nrow(events)!=6400L || !all(events$out=="cycle_f2013-2014")) stop("Logged events are not the expected deterministic cycle-strata alias")
+amendment <- file.path(root,"config","stage6_mi_predictor_alias_amendment_2026-08-14.md")
+if(!file.exists(amendment)) stop("Amendment note absent")
+manifest_path <- file.path(root,"results","qc","stage6_covariates_mi","stage6_covariate_mi_manifest.yml")
+m <- read_yaml(manifest_path)
+if(!identical(m$status,"PASS") || !identical(m$regression_models_fitted,FALSE)) stop("Stage 6 manifest is not pre-model PASS")
+m$predictor_alias_amendment <- basename(amendment)
+m$predictor_alias_amendment_sha256 <- sha256_file(amendment)
+m$predictor_alias_event_count <- nrow(events)
+m$predictor_alias_only <- "cycle_f2013-2014 absorbed by cycle-specific SDMVSTRA"
+write_yaml(m,manifest_path)
+cat("STAGE6_ALIAS_AMENDMENT_FREEZE_PASS\n")
+

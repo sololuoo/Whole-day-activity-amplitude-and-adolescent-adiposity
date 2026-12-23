@@ -1,0 +1,56 @@
+[
+  {
+    "file": "results/all_coefficients.csv",
+    "rows": 3536,
+    "columns": 11,
+    "max_numeric_difference": 9.992007221626409e-15
+  },
+  {
+    "file": "results/increment_tests.csv",
+    "rows": 60,
+    "columns": 14,
+    "max_numeric_difference": 0
+  },
+  {
+    "file": "results/MI_coefficients.csv",
+    "rows": 356,
+    "columns": 14,
+    "max_numeric_difference": 9.992007221626409e-16
+  },
+  {
+    "file": "results/share_cycle_slopes.csv",
+    "rows": 8,
+    "columns": 7,
+    "max_numeric_difference": 0
+  },
+  {
+    "file": "results/share_RCS_tests.csv",
+    "rows": 8,
+    "columns": 7,
+    "max_numeric_difference": 0
+  },
+  {
+    "file": "results/share_RCS_curves.csv",
+    "rows": 604,
+    "columns": 8,
+    "max_numeric_difference": 0
+  },
+  {
+    "file": "results/cv/increment_summary.csv",
+    "rows": 12,
+    "columns": 22,
+    "max_numeric_difference": 0
+  },
+  {
+    "file": "table1/table1_tidy.csv",
+    "rows": 168,
+    "columns": 14,
+    "max_numeric_difference": 0
+  },
+  {
+    "file": "table1/TableS1_variable_denominators.csv",
+    "rows": 96,
+    "columns": 6,
+    "max_numeric_difference": 0
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "S1",
+    "title": "Mutually adjusted associations of Daily MIMS, Peak-60 and SHARE30 with body composition",
+    "kind": "grid",
+    "panels": [
+      "a. Total body fat percentage (percentage points), n = 1,483.",
+      "b. Trunk fat percentage (percentage points), n = 1,517.",
+      "c. Fat mass index (FMI) (kg/m²), n = 1,481.",
+      "d. Appendicular lean mass index (ALMI) (kg/m²), n = 1,488."
+    ],
+    "note": "Each point is a survey-weighted coefficient per 1 SD higher activity measure, adjusted for the other two measures and the common covariates. Horizontal lines give pointwise 95% confidence intervals (CIs). Benjamini–Hochberg (BH) adjustment covers all 12 coefficients across three measures and four outcomes. Every adjusted P value was at least 0.05. Blue, orange and green denote Daily MIMS, Peak-60 and SHARE30, respectively. The dashed line marks zero. Table 2 reports the same estimates."
+  },
+  {
+    "id": "S2",
+    "title": "FMI quantile slopes and contrasts after multiple imputation",
+    "kind": "single",
+    "panels": [
+      "Upper section. Pooled Daily MIMS and Peak-60 slopes at Q25, Q50 and Q75. Lower section. Direct contrasts between the Q75 and Q25 slopes account for covariance across quantiles."
+    ],
+    "note": "The model included Daily MIMS, Peak-60 and the common covariates in the 1,628 participants eligible for this sensitivity analysis of Figure 3. This quantile model does not include SHARE30. Points and lines show pooled estimates and pointwise 95% CIs from 40 imputations, in kg/m² per SD. In the 1,830-person reference cohort, the SDs were 3,438.3028 MIMS units for Daily MIMS and 10.3611552 for Peak-60. Each imputation used 399 survey bootstrap replicates, with covariance scaled by 1/(B−1) for that replicate count. The complete-case analysis used 999 replicates. Inference after pooling is approximate. The six slopes and two between-quantile contrasts form separate BH families. Q25, Q50 and Q75 refer to positions in the conditional FMI distribution."
+  },
+  {
+    "id": "S3",
+    "title": "Body composition across the observed SHARE30 distribution",
+    "kind": "grid",
+    "panels": [
+      "a. Total body fat percentage. Differences from the reference are in percentage points.",
+      "b. Trunk fat percentage. Differences from the reference are in percentage points.",
+      "c. Fat mass index (FMI). Differences from the reference are in kg/m².",
+      "d. Appendicular lean mass index (ALMI). Differences from the reference are in kg/m²."
+    ],
+    "note": "Green curves show adjusted differences from the reference SHARE30 of 0.11575. Shading gives pointwise 95% CIs. The survey-weighted restricted cubic spline models included Daily MIMS, Peak-60 and the common covariates. Samples in panels a–d contained 1,483, 1,517, 1,481 and 1,488 adolescents. SHARE30 averages the daily fraction of awake MIMS accumulated in the 30 most active eligible awake minutes, which can occur at any time. Each valid day has equal weight. BH adjustment covers four tests of overall association and, separately, four tests of nonlinearity. Curves span the 5th to 95th percentiles. The difference equals zero at the reference by definition. The curves do not identify an activity threshold. Regional fat estimates appear in Table S9."
+  },
+  {
+    "id": "S4",
+    "title": "SHARE30 associations by survey cycle",
+    "kind": "grid",
+    "panels": [
+      "a. Total body fat percentage, n = 1,483 across the two survey cycles.",
+      "b. Trunk fat percentage, n = 1,517 across the two survey cycles.",
+      "c. Fat mass index (FMI), n = 1,481 across the two survey cycles.",
+      "d. Appendicular lean mass index (ALMI), n = 1,488 across the two survey cycles."
+    ],
+    "note": "Points show adjusted slopes per 1 SD higher SHARE30 in 2011–2012 (blue) and 2013–2014 (orange). Lines give pointwise 95% CIs. Units are percentage points for both fat percentages and kg/m² for FMI and ALMI. Models included Daily MIMS, Peak-60, the common covariates and the SHARE30-by-cycle interaction. “Interaction BH4 P” gives the BH-adjusted P value for the between-cycle slope difference, with adjustment across the four outcomes (Table S7a). For every outcome, the two cycle-specific slopes had opposite signs and both CIs included zero (Table S7b). The dashed line marks zero."
+  },
+  {
+    "id": "S5",
+    "title": "Activity coefficients before and after mutual adjustment",
+    "kind": "grid",
+    "panels": [
+      "a. Total body fat percentage (percentage points per SD), n = 1,483.",
+      "b. Trunk fat percentage (percentage points per SD), n = 1,517.",
+      "c. Fat mass index (FMI) (kg/m² per SD), n = 1,481.",
+      "d. Appendicular lean mass index (ALMI) (kg/m² per SD), n = 1,488."
+    ],
+    "note": "Each panel shows the seven nonempty subsets of Daily MIMS (D), Peak-60 (P) and SHARE30 (S) with the common covariates (C). The activity measure to the left of the vertical bar supplies the coefficient. Variables to the right are adjustment terms. Points show adjusted coefficients and lines give pointwise 95% CIs. The sample is constant across models within each outcome. Blue, orange and green denote D, P and S. The dashed line marks zero. Differences across rows describe the effect of adjustment on the estimates. We did not test these between-model differences. Formal BH inference for the full model covers 12 coefficients (Figure S1)."
+  },
+  {
+    "id": "S6",
+    "title": "Change in out-of-fold R² on adding each activity measure",
+    "kind": "grid",
+    "panels": [
+      "a. Total body fat percentage, n = 1,483. Points show mean out-of-fold ΔR².",
+      "b. Trunk fat percentage, n = 1,517. Points show mean out-of-fold ΔR².",
+      "c. Fat mass index (FMI), n = 1,481. Points show mean out-of-fold ΔR².",
+      "d. Appendicular lean mass index (ALMI), n = 1,488. Points show mean out-of-fold ΔR²."
+    ],
+    "note": "Each row adds one measure to a model containing the other two and the common covariates. Blue, orange and green denote adding Daily MIMS, Peak-60 and SHARE30. Points give the mean change in out-of-fold R² across 50 repetitions of fivefold cross-validation. Horizontal lines span the central 95% of results across repeated splits. These ranges describe variability across splits. They are distinct from population confidence intervals. Folds kept primary sampling units together and balanced survey cycles. Models for each outcome shared folds and participants. Positive values favor the expanded model, and the dashed line marks no change. Figure 2 shows the Peak-60 and SHARE30 comparisons. All three comparisons evaluate the previously selected measures within this sample."
+  },
+  {
+    "id": "S7",
+    "title": "Reconstructed 24-hour activity curves for the four functional principal components",
+    "kind": "grid",
+    "panels": [
+      "a. fPC1 explained 42.62% of curve variance.",
+      "b. fPC2 explained 24.69%.",
+      "c. fPC3 explained 8.31%.",
+      "d. fPC4 explained 7.05%."
+    ],
+    "note": "The grey line shows the mean 24-hour MIMS curve in the 1,830 adolescents in the original activity cohort. Orange and blue show the reconstructed curves one score SD above and below the mean, respectively, on the five-minute grid. The four components together accounted for 82.67% of curve variance. Component signs are arbitrary, and reconstructed values can fall below zero. The colored curves illustrate modeled changes in shape. They do not represent subgroup means or CIs. The four-component framework follows the approach of Yeung et al. Table S8 gives the joint tests for adding these components to Daily MIMS and Peak-60."
+  },
+  {
+    "id": "S8",
+    "title": "Activity profiles and adiposity under alternative class assignments",
+    "kind": "stack8",
+    "panels": [
+      "a. Global tests for total and trunk fat percentage under four approaches to class assignment. BH adjustment applies to the two outcomes within each approach.",
+      "b. Agreement between the fitted three-class VVE solution and bootstrap refits. Bars count successful refits."
+    ],
+    "note": "Panel a compares modal assignment, restriction to maximum posterior probability ≥0.70, regression on class-posterior probabilities and 200 pseudo-class draws. For total and trunk fat, respectively, the modal, soft and pseudo-class analyses included 1,496 and 1,530 adolescents. The high-posterior samples included 1,244 and 1,272. The three-class VVE model allows class-specific volume and shape and assumes a common orientation. Across 200 successful bootstrap refits, the median adjusted Rand index (ARI) was 0.774. Table S10 gives pairwise contrasts. The 0.70 cutoff here applies to class probabilities. The 0.60 criterion in Figure S9 applies to loading correlations."
+  },
+  {
+    "id": "S9",
+    "title": "Weekday and weekend activity curves and component stability",
+    "kind": "stack9",
+    "panels": [
+      "a. Mean survey-weighted MIMS by clock time on weekdays (blue) and weekends (orange) for 1,660 participants with paired data. Shading shows pointwise 95% CIs.",
+      "b. The minimum absolute loading correlation was 0.552 and the maximum subspace angle was 45.99°. Both fell outside the specified limits.",
+      "c. The planned difference in peak timing was withheld. The analysis retained its original “review required” status."
+    ],
+    "note": "The original protocol required a minimum absolute loading correlation of at least 0.60 and a maximum subspace angle of 35°. Survey-weighted component-score correlations ranged from 0.294 to 0.947. These correlations describe agreement in scores. The shaded bands quantify pointwise uncertainty in mean activity. A difference in peak timing cannot be inferred from them."
+  }
+]

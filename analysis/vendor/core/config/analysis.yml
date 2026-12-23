@@ -1,0 +1,79 @@
+project_name: adolescent_rar_dxa_2011_2014
+study_title: NHANES 2011-2014 adolescent 24-hour rest-activity rhythms and DXA adiposity
+raw_dir: @XPT_ROOT@
+project_dir: @CORE_STAGE@
+cycles:
+  G: 2011-2012
+  H: 2013-2014
+age_definition:
+  primary_variable: RIDEXAGM
+  lower_months_inclusive: 144
+  upper_months_exclusive: 240
+  sensitivity_variable: RIDAGEYR
+  lower_years_inclusive: 12
+  upper_years_inclusive: 19
+weights:
+  source: WTMEC2YR
+  pooled_variable: WTMEC4YR
+  pooling_divisor: 2
+survey:
+  ids: SDMVPSU
+  strata: SDMVSTRA
+  nest: true
+  lonely_psu: adjust
+exposure_blinding:
+  dxa_locked_until_exposure_freeze: true
+  freeze_file: config/exposure_freeze.yml
+random_seed: 20260812
+pax:
+  valid_status_codes: ["1", "2"]
+  valid_qc_value: 0
+  minimum_mims: 0
+  valid_day_minutes: 1200
+  minimum_valid_days: 4
+  bin_minutes: 5
+  minimum_valid_minutes_per_bin: 4
+  minimum_contributing_days_per_person_bin: 2
+  expected_bins_per_day: 288
+  minimum_observed_person_bins: 274
+  maximum_circularly_interpolated_bins: 14
+  exclude_transition_minutes_primary: false
+  dry_run_per_cycle: 10
+stage4:
+  outcome_blind: true
+  transform_primary: raw_mims
+  transform_sensitivity: log1p_mims
+  fourier_basis_primary: 9
+  primary_smoothing: unpenalized_qr
+  fourier_basis_sensitivity: [7, 11, 25]
+  flexible_sensitivity_smoothing: gcv_second_derivative
+  roughness_penalty_derivative: 2
+  retain_fpc: 4
+  minimum_cumulative_variance_first4: 0.75
+  fpca_bootstrap_replicates: 200
+  gmm_candidate_classes_primary: [3, 4]
+  gmm_candidate_classes_boundary: [2, 5]
+  gmm_bootstrap_replicates: 200
+  gmm_min_unweighted_n: 50
+  gmm_min_unweighted_fraction: 0.05
+  gmm_min_weighted_fraction: 0.03
+  gmm_min_mean_max_posterior: 0.70
+  gmm_min_median_bootstrap_ari: 0.70
+stage5_domains:
+  total_fat:
+    outcome: DXDTOPF
+    valid_exam_status: 1
+    valid_range: [0, 100]
+  trunk_fat:
+    outcome: DXDTRPF
+    valid_exam_status: 1
+    valid_tissue_code: 0
+    valid_range: [0, 100]
+  secondary_body_size:
+    bmi: BMXBMI
+    bmi_category: BMDBMIC
+    obesity_category_code: 4
+    waist: BMXWAIST
+    height: BMXHT
+  primary_exposure_columns: [fpc_svy_z1, fpc_svy_z2, fpc_svy_z3, fpc_svy_z4]
+  race_ethnicity_variable: RIDRETH3

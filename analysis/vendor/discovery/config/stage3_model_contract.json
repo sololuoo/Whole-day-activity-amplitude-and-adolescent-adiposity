@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0-stage2-gate-adaptation",
+  "frozen_before_outcome_access": true,
+  "target_population": "US adolescents aged 12-19 years represented by the NHANES 2011-2014 exposure and DXA domains",
+  "independent_unit": "participant",
+  "outcomes": [
+    {"label": "total_fat", "field": "DXDTOPF", "domain": "domain_total_fat_complete_case", "unit": "percentage_points"},
+    {"label": "trunk_fat", "field": "DXDTRPF", "domain": "domain_trunk_fat_complete_case", "unit": "percentage_points"}
+  ],
+  "frozen_inputs": [
+    {"relative_path": "metadata/exposure_freeze_sha256.csv", "sha256": "10e8593a21e32fe61e65dc09f9e9ddc75967ab23c335bc01ce4627196dd2b86b"},
+    {"relative_path": "results/stage2/frozen_activity_architecture.parquet", "sha256": "b92f85ca35f935bf7deef0b0051ae0dc1c06ef10f65663e1c8df4fa5151ed9d8"},
+    {"relative_path": "results/stage2/stage2_validation.json", "sha256": "c098e4a34f15809d9bb860d4c9ed3a185d24a5b312e29c6c8e9835c288008cc7"}
+  ],
+  "survey": {
+    "weight": "WTMEC4YR",
+    "strata": "SDMVSTRA",
+    "psu": "SDMVPSU",
+    "nest": true,
+    "lonely_psu": "adjust",
+    "construct_on_full_mec_before_domain_subset": true,
+    "minimum_residual_design_df": 8
+  },
+  "exposure_blocks": {
+    "quantity": ["quantity_z"],
+    "intensity": ["intensity_gradient_z", "M60_z"],
+    "regularity": ["regularity_is_z", "regularity_iv_z"]
+  },
+  "candidate_models": ["quantity", "quantity_intensity", "quantity_regularity", "compact_architecture"],
+  "timing": {
+    "status": "NOT_TESTED_GATE_NEGATIVE",
+    "reason": "first three normalized-density components explained 41.73%, below the frozen 60% gate",
+    "association_models": [],
+    "localization_authorized": false
+  },
+  "age_spline": {
+    "variable": "age_years_exam",
+    "internal_knots": [14.25, 16.9166667],
+    "boundary_knots": [12.0, 19.9166667]
+  },
+  "adjustment_sets": {
+    "parsimonious_primary": ["ns_age_frozen", "sex", "RIDRETH3_six_category", "INDFMPIR_linear", "season", "cycle"],
+    "full_sensitivity": ["ns_age_frozen_by_sex", "RIDRETH3_six_category", "INDFMPIR_linear", "household_education_five_category", "season", "cycle"]
+  },
+  "multiplicity": {
+    "quantity_benchmark": "estimate_and_95CI_no_success_test_family",
+    "secondary_bh_family": {
+      "method": "BH",
+      "alpha": 0.05,
+      "size": 4,
+      "members": ["total_fat:intensity", "trunk_fat:intensity", "total_fat:regularity", "trunk_fat:regularity"]
+    },
+    "component_coefficients": "localization_only_after_corresponding_BH_block_support"
+  },
+  "cross_validation": {
+    "repeats": 50,
+    "folds": 5,
+    "seed": 26090102,
+    "group_key": ["cycle", "SDMVSTRA", "SDMVPSU"],
+    "fold_assignment_uses_outcome": false,
+    "assignment_balance": ["participant_count", "survey_weight", "cycle_where_feasible"],
+    "comparison_sample": "outcome-specific common complete case for compact architecture",
+    "metrics": ["weighted_RMSE", "weighted_MAE", "weighted_CV_R2"],
+    "interpretation": "internal prediction only"
+  },
+  "causal_language_allowed": false
+}

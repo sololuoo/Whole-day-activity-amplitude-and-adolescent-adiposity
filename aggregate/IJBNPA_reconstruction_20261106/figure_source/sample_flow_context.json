@@ -1,0 +1,9 @@
+{
+  "mec_n": 19151,
+  "age_eligible_n": 2636,
+  "evidence": [
+    "validation/analysis_execution_summary.json",
+    "validation/raw_minute_comparison.json"
+  ],
+  "definition": "Combined 2011-2014 MEC frame; age 144-239 completed months at examination."
+}

@@ -1,0 +1,79 @@
+stage: 13
+title: "Outcome-blind weekday-weekend trajectories and traditional rhythm-metric validation"
+frozen_utc: "2026-08-17T00:00:00Z"
+scope:
+  reads_health_outcomes: false
+  primary_exposure: "frozen continuous fPC1-fPC4"
+  gmm_role: "descriptive translation only"
+  prohibited_variables: [DXDTOPF, DXDTRPF, BMXBMI, BMXWAIST, BMXHT, obesity]
+inputs:
+  daily_bins: "data_derived/curve_stage3/pax_5min_valid_days.parquet"
+  frozen_fpca: "data_derived/stage4_exposure/stage4_fpca_objects.rds"
+  frozen_gmm: "data_derived/stage4_exposure/gmm_profile_assignments_frozen.csv"
+  full_mec_frame: "data_derived/stage6_covariates_mi/mec_stage6_encoded_frame.rds"
+eligibility:
+  frozen_exposure_cohort: true
+  minimum_valid_weekdays: 2
+  minimum_valid_weekend_days: 1
+  daily_bin_minimum_valid_minutes: 4
+  person_curve_minimum_observed_bins: 274
+  person_curve_maximum_interpolated_bins: 14
+  weekday_person_bin_minimum_days: 2
+  weekend_person_bin_minimum_days: 1
+  interpolation: "circular linear, only after person-level completeness gate"
+weekday_definition:
+  weekday_codes: [2, 3, 4, 5, 6]
+  weekend_codes: [1, 7]
+fpca:
+  primary_basis: "9-term 24-hour Fourier basis"
+  penalty: "none"
+  retained_components: 4
+  separate_refits: [weekday, weekend]
+  alignment_reference: "frozen overall fPC loading curves"
+  projection: "weekday and weekend smoothed curves projected onto frozen overall mean/loadings"
+  score_scaling: "frozen overall survey-weighted mean and SD"
+  no_reselection_of_primary_exposure: true
+traditional_metrics:
+  curve_metrics:
+    - mean_mims
+    - sd_mims
+    - max_mims
+    - peak_time_h
+    - M10_start_h
+    - M10_mean
+    - L5_start_h
+    - L5_mean
+    - relative_amplitude
+    - circular_centroid_h
+    - roughness
+  daily_metrics:
+    - intradaily_variability
+    - interdaily_stability
+  iv_formula: "mean squared difference across truly adjacent valid within-day 5-min bins divided by population variance of all valid bins"
+  is_formula: "time-of-day between sum of squares divided by total sum of squares; missingness-weighted and bounded [0,1]"
+  is_minimum_days: 2
+  weekend_is_population: "participants with two valid weekend days only"
+  timing_method: "survey-weighted circular centering followed by signed unwrapping to [-12,12) hours"
+  timing_discontinuity_gate: "weighted fraction within 1 hour of the +/-12-hour cut must be <=2%; otherwise no linear timing coefficient is interpreted"
+  weekend_minus_weekday_timing: "signed circular difference in [-12,12) hours"
+survey_inference:
+  design_construction: "construct on complete MEC frame, then subset to metric-specific domain"
+  ids: SDMVPSU
+  strata: SDMVSTRA
+  weights: WTMEC4YR
+  nest: true
+  lonely_psu: adjust
+  continuous_model: "survey-standardized metric ~ fpc_svy_z1 + fpc_svy_z2 + fpc_svy_z3 + fpc_svy_z4"
+  circular_model: "circularly centered signed hours ~ four frozen fPC scores, conditional on discontinuity gate"
+  multiplicity: "BH-FDR across all component-by-metric validation tests; raw p retained"
+  alpha: 0.05
+outputs:
+  directory: "results/stage13_weekday_weekend_metrics"
+  derived_directory: "data_derived/stage13_weekday_weekend_metrics"
+acceptance_gates:
+  paired_sample_minimum: 1600
+  component_loading_abs_correlation_minimum: 0.60
+  maximum_subspace_angle_degrees: 35
+  all_reported_is_values_in_unit_interval: true
+  required_freeze_gate: "EXPOSURE_FREEZE_GATE_PASS"
+  no_outcome_fields_in_outputs: true

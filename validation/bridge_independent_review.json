@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "numeric_agreement": true,
+  "models": 160,
+  "primary_models": 32,
+  "max_absolute_differences": {
+    "matrix": 0,
+    "coefficient": 4.9524828682478983e-12,
+    "covariance": 1.2256862191861728e-11,
+    "se": 1.2176926134088717e-12,
+    "ci": 6.2954086388344876e-12,
+    "p": 1.2456702336294256e-12,
+    "holm": 5.0542903196060252e-14,
+    "fit": 6.2172489379008766e-15
+  },
+  "method": "Independently constructed formulas, weighted normal equations, full-frame zero-score stratified PSU sandwich, manual Holm; no producer helper or svyglm used.",
+  "limitations": ["No reprocessing of raw minutes or DXA source data", "Shares base R model.matrix and splines::ns", "Numeric agreement is not causal identification or external validation", "Numerical tolerance concerns arithmetic equivalence, not a research progression threshold"]
+}

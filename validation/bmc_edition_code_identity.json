@@ -1,0 +1,77 @@
+{
+  "scope": "Edition-specific source changes and additions. The archive manifest covers the complete current payload. Original scientific result CSVs are unchanged.",
+  "files": {
+    "aggregate/frozen_manifest.json": {
+      "prior_english_release_sha256": "b39609cbdca294b1b048c928de0995d6808849c665472ad6f4da6fbe83a10c68",
+      "BMC_edition_sha256": "a015900e560fc546c39a8bd9b9a425d94275d6129b750eca2a060bc338e99d02"
+    },
+    "aggregate/IJBNPA_reconstruction_20261106/figure_source/audit_panel_alignment.py": {
+      "prior_english_release_sha256": null,
+      "BMC_edition_sha256": "0ac6e3aa71b4f27c35880bf96f535191566b0884fd6857e105149b43704777b9"
+    },
+    "aggregate/IJBNPA_reconstruction_20261106/figure_source/render_figures.R": {
+      "prior_english_release_sha256": "f0850c79997dcb92932c301c4e5ae3ee764076b3c124e1adeda2358e66231a92",
+      "BMC_edition_sha256": "096fdd7ac35740cc5185eb85c08903e03f8dca81747f4f393343ae8a0a39c702"
+    },
+    "aggregate/IJBNPA_reconstruction_20261106/figure_source/sample_flow_context.json": {
+      "prior_english_release_sha256": null,
+      "BMC_edition_sha256": "fd7cf479d7954a85be75cfdeef4ab6f0920529339621b06b8d7fd3877107b072"
+    },
+    "figures/build_additional_file1.py": {
+      "prior_english_release_sha256": "518ce60bc777796e316c4c8fcdb6a32623f5451b9813fd5768526c228925d6de",
+      "BMC_edition_sha256": "a94f2ec17b85dfb048d11fc68e77610929a6ef1b3dd4677ddb5135d4d6cd33d2"
+    },
+    "figures/supplementary_methods.md": {
+      "prior_english_release_sha256": "ff7315e27c0c026a40dd35bcbbd82a91f793735054fc17e7c0bf6a4eb7e3a99a",
+      "BMC_edition_sha256": "dfd9f028a43361dbd3644b8e9aff7711b3187d159bb7393bc5b70687a8ff22ca"
+    },
+    "README.md": {
+      "prior_english_release_sha256": "206de2aaf50b0ee305053c2f32cbe42a47cddf8934230f4d4a14b729163de7c9",
+      "BMC_edition_sha256": "f636cdbab5ee84b796e313e30910c373ad714f081f5e55aa59f771e37fce42f4"
+    },
+    "render.py": {
+      "prior_english_release_sha256": "ac95e75235700b2af1770fed3777e88f4b87e5112e58978984d4ec37160da7a0",
+      "BMC_edition_sha256": "e2bda68177a79d8282a0a4f1cb99cd442121e96b7f623cd7c3a5a96898a341b8"
+    },
+    "replay_aggregates.py": {
+      "prior_english_release_sha256": "947b5550e720db1323b1322db20139b4083c4490db46de2e534c9207d964daeb",
+      "BMC_edition_sha256": "ab4201025c2d77bb903a96e67b96e96a05499f113be388688c42c8c86bab7fd6"
+    },
+    "reporting/build_main_documents.py": {
+      "prior_english_release_sha256": "7cbae00608ba4811501463dd838c3ae16276fd6a86e8fbb9cbe2a97b19f9e236",
+      "BMC_edition_sha256": "5932da910f4eba925427c7b47f2d0fd5b2166c90616e666153401bef7e22746c"
+    },
+    "reporting/build_strobe.py": {
+      "prior_english_release_sha256": "752d671dfb57d770f2762c7ab62e8c303c12996242705089988b4b41c33d1aec",
+      "BMC_edition_sha256": "f9cdc3b4b27505d35c57961e243a36bd5544429a5b11386685261c07952c480e"
+    },
+    "reporting/main_table_content.json": {
+      "prior_english_release_sha256": null,
+      "BMC_edition_sha256": "d7a5c44f625daabf26259854b354ca6b43e5766aa48cea45918dae11211c159f"
+    },
+    "reporting/manuscript_content.json": {
+      "prior_english_release_sha256": null,
+      "BMC_edition_sha256": "829926c94449db5e4f13512b055ff0117f06d3ff2ea2bac78ba99b79d8e13c36"
+    },
+    "reporting/word_layout.py": {
+      "prior_english_release_sha256": "7834e4917245502b81d90641d9597682989d53886956e635a4bcd821124ec91e",
+      "BMC_edition_sha256": "2c3dfc222e48e250e20f7a257dc7cf1b8f0f7519dc446790c57df87022b1f583"
+    },
+    "tables/build_workbook.py": {
+      "prior_english_release_sha256": "256c3c2041ece360715097cde5ed52786192e9e29a26263bf00d57b8aae934df",
+      "BMC_edition_sha256": "bbe17826c5523b83339e34e323c2f8acade16867f3be9511010f4f65b0543230"
+    },
+    "validation/bmc_edition_verification.json": {
+      "prior_english_release_sha256": null,
+      "BMC_edition_sha256": "9cd457587cf2e7adb7f3db4335765cd13e443ad8c92d397b95594d5f520db91f"
+    },
+    "validation/prior_english_release_manifest.json": {
+      "prior_english_release_sha256": null,
+      "BMC_edition_sha256": "7fa516937a5fd974e704a61ca89f56a44750cd031e9703afe1b8145acb1433a1"
+    },
+    "validation/reproduction_record.md": {
+      "prior_english_release_sha256": "414dc3678c823fa79cbb717bc8bb530fb88aa6f4ee2f959036964d123c290202",
+      "BMC_edition_sha256": "05f68dcda8895daa7db102f835c42ca4d272f7f45ff4026d2a1d2dcc8f6e24f3"
+    }
+  }
+}

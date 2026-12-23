@@ -1,0 +1,8 @@
+{
+  "arithmetic_agrees": true,
+  "metric_comparisons": 1600,
+  "independent_normal_equation_refits": 160,
+  "max_metric_difference": 7.1054e-15,
+  "max_first_repeat_prediction_difference": 5.2935e-13,
+  "scope": "All stored OOF prediction metrics independently recalculated; all 32 models and five folds in first repetition refitted by direct normal equations; not an external validation"
+}

@@ -1,0 +1,7 @@
+statistic,numerator_df,denominator_df,p_raw,covariance_condition,status,outcome,scenario,comparison,n,p_holm4,p_holm2,p_holm6
+0.685268701811547,4,7,0.624385333959456,47.4229168961059,ESTIMABLE,fmi,primary,fpc_given_conventional,1494,1,,1
+2.71270823059598,4,7,0.118096722944575,42.7281360833031,ESTIMABLE,almi,primary,fpc_given_conventional,1501,0.4723868917783,,0.70858033766745
+0.630159498395806,4,7,0.656618653994433,67.6761879396891,ESTIMABLE,logvat,primary,fpc_given_conventional,1540,1,,1
+1.60138853160347,4,7,0.274946245679846,77.5275732517612,ESTIMABLE,ag,primary,fpc_given_conventional,1541,0.824838737039538,,1
+0.358519713960673,4,5,0.82900857608017,45.2563297844735,ESTIMABLE,logvat,total_fat_conditioned,fpc_given_conventional,1484,,0.82900857608017,1
+1.93382978812675,4,5,0.243241982572703,40.5011777236569,ESTIMABLE,ag,total_fat_conditioned,fpc_given_conventional,1485,,0.486483965145406,1

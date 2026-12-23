@@ -1,0 +1,52 @@
+version: 1.0.0
+status: LOCKED_FROM_PRE_DXA_ANALYSIS_YML_AND_STAGE4
+provenance:
+  source_config: config/analysis.yml
+  source_exposure_freeze: config/exposure_freeze.yml
+  note: all transforms and basis counts were specified and evaluated outcome-blind in Stage 4
+role:
+  continuous_fpc_primary: raw MIMS; 9-basis unpenalized Fourier
+  transform_smoothing_results: sensitivity only
+scenarios:
+  primary_reproduction:
+    transform: raw_mims
+    basis: 9
+    smoothing: unpenalized
+    association_scores: frozen raw-loading projection on frozen scale
+  raw_basis_7:
+    transform: raw_mims
+    basis: 7
+    smoothing: unpenalized
+    association_scores: frozen raw-loading projection on frozen scale
+  raw_basis_11:
+    transform: raw_mims
+    basis: 11
+    smoothing: unpenalized
+    association_scores: frozen raw-loading projection on frozen scale
+  raw_basis_25_gcv:
+    transform: raw_mims
+    basis: 25
+    smoothing: second-derivative penalty selected by pooled GCV
+    association_scores: frozen raw-loading projection on frozen scale
+  log1p_basis_9:
+    transform: log1p_mims
+    basis: 9
+    smoothing: unpenalized
+    association_scores: refitted fPC scores aligned by loading shape and internally survey-standardized
+    interpretation: four-fPC joint test is primary for this sensitivity; component labels are diagnostic because component matching is weak
+models:
+  cohort: frozen 1830-person exposure cohort
+  outcomes: [total_fat, trunk_fat]
+  covariates_and_survey_design: identical to frozen continuous-fPC primary models
+  gmm: prohibited
+multiplicity:
+  joint_two_outcomes_within_scenario: Holm
+  component_tests_within_scenario: BH-FDR
+validation:
+  primary_score_max_abs_error: 1.0e-8
+  primary_model_max_abs_coefficient_error: 1.0e-8
+  retain_all_scenarios: true
+  no_significance_based_selection: true
+outputs:
+  derived_directory: data_derived/stage12_accelerometer_sensitivity/transform_smoothing
+  qc_directory: results/qc/stage12_accelerometer_sensitivity/transform_smoothing

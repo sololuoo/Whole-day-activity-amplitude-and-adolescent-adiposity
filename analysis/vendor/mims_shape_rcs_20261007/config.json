@@ -1,0 +1,26 @@
+{
+  "source_root": "@CORE_STAGE@",
+  "run_root": "@STAGE_ROOT@/mims_shape_rcs_20261007",
+  "environment": "hum_Database",
+  "seed": 20261007,
+  "status": "post_hoc_comparison_frozen_before_new_models",
+  "minimum_valid_minutes": 1200,
+  "minimum_valid_days": 4,
+  "peak_minutes": 60,
+  "expected_exposure_n": 1830,
+  "expected_full_n": 19151,
+  "high_correlation_threshold": 0.95,
+  "high_vif_threshold": 10,
+  "design_condition_limit": 1000000,
+  "covariance_condition_limit": 10000000000,
+  "replication_tolerance": 0.00000001,
+  "expected_cc_n": {"total_fat": 1496, "trunk_fat": 1530},
+  "expected_hashes": {
+    "data_derived/pax_stage2/pax_minutes/cycle_G.parquet": "0189bcf6663ac17e76ed4cb069d42a56923c2a344f5f871326526e3091f1ed7b",
+    "data_derived/pax_stage2/pax_minutes/cycle_H.parquet": "7a2eaf0e0d0e9b18312109db4cf900f6df0571bc771b43b4544984dd3fe75071",
+    "data_derived/stage4_exposure/fpca_scores.csv": "3d277a686b57407f9c0eef5911efc06a4875a4841413929daf9ec2ff36140524"
+  },
+  "primary_test_family": "technically accepted fixed L-moment block conditional on Daily/Peak60, FMI primary and ALMI supporting; Holm2",
+  "sensitivities": ["valid_minute_standardized_daily_volume", "absolute_mass_height_adjustment", "exclude_extreme_fpc", "outcome_compatible_covariate_MI40_if_gate_pass"],
+  "not_performed": ["quantile_outcome_regression", "HMM", "out_of_sample_prediction", "data_driven_nonlinearity_selection"]
+}

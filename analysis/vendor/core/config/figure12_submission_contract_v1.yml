@@ -1,0 +1,67 @@
+contract_version: 1
+backend: R
+output_version: figure12_v1
+figure_1:
+  claim: Outcome-blind functional decomposition identifies four interpretable 24-h
+    activity dimensions explaining 82.7% of variation in the frozen n=1830 cohort.
+  width_mm: 183
+  height_mm: 155
+  panels:
+    a: Frozen analytic sample flow
+    b: Overall 24-h mean MIMS with participant-level 5th-95th percentile band
+    c: fPC1-fPC4 plus/minus one score SD effect curves
+figure_2:
+  claim: Three outcome-blind GMM profiles translate the continuous fPC space, while
+    PSU-bootstrap lower-tail instability limits profiles to a secondary interpretive
+    role.
+  width_mm: 183
+  height_mm: 125
+  panels:
+    a: Survey-weighted profile curves with design-based 95% confidence intervals
+    b: Unweighted n, survey-weighted proportion, and mean maximum posterior probability
+    c: Stratified-PSU bootstrap ARI for selected G=3 VVE and frozen BIC-best G=4 VVE
+      sensitivity alternative
+  selected_candidate: 3_VVE
+  sensitivity_candidate: 4_VVE
+  ari_gate: 0.7
+  gmm_role: visualization_and_interpretation_only
+  g4_disclosure: The BIC-best G=4 VVE candidate failed the pre-specified minimum-group
+    gates and is shown only as a sensitivity alternative.
+numbering:
+  stage14_secondary_outcome_forest: supplementary_S8_pending
+inputs:
+  results/qc/pax_stage2_flow.csv: a7fa50fe4ecbc98d824b57a4fae08f904a6951486ab23c51e1d4bae30386c071
+  results/qc/stage5_domains/stage5_domain_flow.csv: 45d12d11019f24b5a6713599df492a8e1727b9d1bb17e53deee50858319c883f
+  data_derived/stage4_exposure/stage4_fpca_objects.rds: 7fd8dc944e15be9763a5e16b639d2834ece461b0a6c599b6c722af2cea411731
+  data_derived/stage4_exposure/fpca_effect_curves.csv: e81319eb491b8bf4d397c880380e1a53cfab53f5a8afdf1a16e98627ea51bef9
+  results/qc/stage4/fpca_variance_direction.csv: 8a8620345b4c0f8911d92650bf05df8302801f7d49a50e017d3dea96b7acca9a
+  results/qc/stage4/stage4_fpca_summary.json: 93f838ab84d68ef68210dfb8c263db3cd88b9bbfe166950de2fef70e209810d3
+  data_derived/stage4_exposure/gmm_profile_curves_design_ci.csv: b932bfd6e286e85f1ac03971d91e112cb3c3cf1ed4573e8e5ba949332afa903c
+  figures/source_data_stage5_gmm/panel_b_frozen_profile_summary.csv: 0d1a82382e30c967e9f18083aa835f63902b9725f38a181a7957e3e2aa9b095a
+  results/qc/stage5_gmm_stability_v2/gmm_best_eligible_by_G_v2.csv: ad8fea56e2ff132e21903ddfff59df99925b426428aa9d5d1aa5ed54728f1a9c
+  results/qc/stage5_gmm_stability_v2/gmm_psu_bootstrap_all_candidates_v2.csv: 922e81fbe5afdffab9c8995f9dc067cdf84be95c034fdc1d2ecc023df500d318
+  config/stage4_profile_labels.yml: a99265eb1392b2729cafb4b2c47255bac18f51b48daaa209acf26ebefc58b9ef
+  results/qc/stage5_gmm_stability_v2/stage5_gmm_enhanced_audit_summary.json: 95123a8e6cd593aa9f6936c34443ed377746c732da8a7e1d1ee23dd3fc2352c1
+expected_outputs:
+- figures/manuscript_integration/figure12_v1/Figure_1_fpca_exposure_construction.pdf
+- figures/manuscript_integration/figure12_v1/Figure_1_fpca_exposure_construction.svg
+- figures/manuscript_integration/figure12_v1/Figure_1_fpca_exposure_construction.png
+- figures/manuscript_integration/figure12_v1/Figure_1_fpca_exposure_construction.tiff
+- figures/manuscript_integration/figure12_v1/Figure_2_gmm_profile_translation.pdf
+- figures/manuscript_integration/figure12_v1/Figure_2_gmm_profile_translation.svg
+- figures/manuscript_integration/figure12_v1/Figure_2_gmm_profile_translation.png
+- figures/manuscript_integration/figure12_v1/Figure_2_gmm_profile_translation.tiff
+- results/manuscript_integration/figure12_v1/figure1_panel_a_flow.csv
+- results/manuscript_integration/figure12_v1/figure1_panel_b_mean_curve.csv
+- results/manuscript_integration/figure12_v1/figure1_panel_c_fpca_effects.csv
+- results/manuscript_integration/figure12_v1/figure2_panel_a_profiles.csv
+- results/manuscript_integration/figure12_v1/figure2_panel_b_profile_summary.csv
+- results/manuscript_integration/figure12_v1/figure2_panel_c_bootstrap_ari.csv
+- results/manuscript_integration/figure12_v1/Figure_1_legend.md
+- results/manuscript_integration/figure12_v1/Figure_2_legend.md
+- results/manuscript_integration/figure12_v1/main_figure_numbering.yml
+ridreth3_rebuild:
+  corrected_on: '2026-08-27'
+  variable: RIDRETH3
+  categories: 6
+  isolated_project_root: @CORE_STAGE@

@@ -1,0 +1,15 @@
+source('@STAGE_ROOT@/fpc_mims_benchmark_20260929/benchmark_utils.R');library(ggplot2)
+obj<-readRDS('private_derived/stageB.rds');f<-obj$f;all<-list();qc<-list()
+for(y in c('fmi','almi','logvat','ag')){valid<-f[[paste0('ok_',y)]]%in%TRUE;included<-valid&f$main_covariates_complete_encoded%in%TRUE
+ for(group in c('Included_CC','Valid_DXA_missing_covariates','DXA_unavailable')){mask<-f$exposure_eligible&switch(group,Included_CC=included,Valid_DXA_missing_covariates=valid&!included,DXA_unavailable=!valid);d<-f[mask];w<-d$WTMEC4YR
+  for(v in c('age_years_exam','BMXBMI','daily_mims_z','peak60_mims_z','INDFMPIR','fpc_svy_z1')){use<-is.finite(d[[v]]);all[[paste(y,group,v)]]<-data.table(outcome=y,group=group,variable=v,n=nrow(d),available_n=sum(use),weighted_mean=if(any(use))weighted.mean(d[[v]][use],w[use])else NA_real_)}
+  for(v in c('sex_f','race_f','household_education_f','cycle_f'))for(level in unique(as.character(f[[v]][f$exposure_eligible]))){masklevel<-!is.na(d[[v]])&as.character(d[[v]])==level;all[[paste(y,group,v,level)]]<-data.table(outcome=y,group=group,variable=paste(v,level),n=nrow(d),available_n=sum(!is.na(d[[v]])),weighted_mean=sum(w[masklevel])/sum(w))}
+ }
+ for(cy in c('G','H')){d<-f[f$cycle==cy&valid];qc[[paste(y,cy)]]<-data.table(outcome=y,cycle=cy,n=nrow(d),minimum=min(d[[y]]),maximum=max(d[[y]]),weighted_mean=weighted.mean(d[[y]],d$WTMEC4YR),height_min=min(d$height_m,na.rm=TRUE),height_max=max(d$height_m,na.rm=TRUE))}
+}
+fwrite(rbindlist(all),'results/missingness_characteristics.csv');fwrite(rbindlist(qc),'results/outcome_qc_by_cycle.csv')
+# Correlation with height is descriptive; age-sex confounding precludes an allometric causal interpretation.
+ht<-list();for(y in c('fmi','almi')){mask<-f[[paste0('ok_',y)]]%in%TRUE;for(sex in c('Male','Female')){d<-f[mask&f$sex_f==sex];r<-weighted_correlation(as.matrix(d[,c(y,'height_m'),with=FALSE]),d$WTMEC4YR);ht[[paste(y,sex)]]<-data.table(outcome=y,sex=sex,n=nrow(d),weighted_height_correlation=r[1,2])}};fwrite(rbindlist(ht),'results/height_scaling_diagnostic.csv')
+# Aggregate MI chains only. No subject-level completed data are exported.
+for(y in c('fmi','almi','logvat','ag')){path<-paste0('private_derived/mi_',y,'.rds');if(!file.exists(path))next;imp<-readRDS(path);conv<-try(mice::convergence(imp),silent=TRUE);if(!inherits(conv,'try-error'))fwrite(as.data.table(conv),paste0('results/mi_convergence_',y,'.csv'));chain<-as.data.table(as.table(imp$chainMean));setnames(chain,c('variable','iteration','imputation','chain_mean'));chain[,`:=`(iteration=as.integer(gsub('[^0-9]','',as.character(iteration))),imputation=as.integer(gsub('[^0-9]','',as.character(imputation))))];chain<-chain[variable%in%c('INDFMPIR','household_education_f')];stopifnot(!anyNA(chain$iteration),!anyNA(chain$imputation));fwrite(chain,paste0('results/mi_chain_means_',y,'.csv'));if(!is.null(imp$loggedEvents)){ev<-as.data.table(imp$loggedEvents);fwrite(ev[,.N,by=.(dep,meth,out)],paste0('results/mi_logged_event_summary_',y,'.csv'))}}
+capture.output(sessionInfo(),file='results/final_sessionInfo.txt')

@@ -1,0 +1,7 @@
+statistic,numerator_df,denominator_df,p_raw,status,covariance_condition,method,outcome,model,scenario,n
+0.927957688968794,2,6.53883866688976,0.441818562278977,ESTIMABLE,13.9649701606788,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,logvat,M2,total_fat_RCS_form_MI40,1618
+0.354462143841177,4,2.85487436670782,0.828767455114035,ESTIMABLE,48.4220060568838,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,logvat,M4,total_fat_RCS_form_MI40,1618
+0.560910487559364,4,4,0.705412590463364,ESTIMABLE,52.8636958126155,,logvat,M4,total_fat_RCS_form_CC,1484
+0.244994306518903,2,6.54178191617807,0.789580908371298,ESTIMABLE,4.17667312666473,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,ag,M2,total_fat_RCS_form_MI40,1619
+1.85916518406703,4,2.85448369696037,0.325765570047397,ESTIMABLE,35.7518897961432,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,ag,M4,total_fat_RCS_form_MI40,1619
+1.99754815013672,4,4,0.259622867684219,ESTIMABLE,42.4417271957692,,ag,M4,total_fat_RCS_form_CC,1485

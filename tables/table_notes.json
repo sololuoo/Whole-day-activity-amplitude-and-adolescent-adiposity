@@ -1,0 +1,175 @@
+{
+  "common": "For each test family, the Benjamini–Hochberg (BH) adjustment is the primary exploratory analysis and the Holm adjustment is a sensitivity analysis. The 95% confidence intervals (CIs) are pointwise. Blank cells indicate quantities that do not apply or were unavailable.",
+  "provenance": "Source_Map links each source ID to its aggregate file. Record numbers start at the first data row after the CSV header. Table S12 gives the family definitions.",
+  "sheets": {
+    "Index": [
+      "Supplementary Tables S1–S13",
+      [
+        "Select a worksheet name to open its table. Tables S1, S7, S11 and S13 each have two parts (a and b). Notes follow each table.",
+        "The primary comparisons of Daily MIMS, Peak-60 and SHARE30 use the same participants and adjustment covariates within each outcome. The quantile, fPC and earlier exploratory analyses use their respective samples and scales.",
+        "Numeric cells retain the source precision. Scientific notation distinguishes small P values that would otherwise round to 0.0000. The cells contain results from the analyses described in the paper.",
+        "The article uses different table and figure numbers from earlier analyses. Source_Map lists the paths and SHA-256 checksums of the aggregate files in GitHub release v1.0.0 (reference [30] in the article)."
+      ]
+    ],
+    "S1a_Characteristics": [
+      "Table S1a. Survey-weighted characteristics of the six analysis domains",
+      [
+        "Continuous variables are survey-weighted means with design-based standard errors (SEs). For categories, the table gives unweighted counts, weighted percentages and SEs in percentage points. Domain estimates use four-year examination weights, strata and primary sampling units (PSUs) from the full mobile examination center (MEC) sample of 19,151.",
+        "The exposure reference domain includes 1,810 participants. The complete-case domains include 1,483 for total-body fat percentage, 1,517 for trunk fat percentage, 1,481 for FMI and 1,488 for ALMI. The four-outcome complete-case domain includes 1,460. The domains overlap. No hypothesis tests compared their characteristics.",
+        "Daily MIMS averages daily totals across valid days. Peak-60 averages the 60 highest valid minute values within each day, then averages across days. SHARE30 averages the daily fraction of awake MIMS accumulated in the 30 highest valid awake minutes. Days contribute equally, and the selected minutes need not be consecutive. Table S1b gives the denominators after each variable’s validity checks.",
+        "Values come from table1/table1_tidy.csv. Independent calculations on the common sample verified the weighted means and stratified-PSU linearization SEs. SEs quantify the precision of the estimated means or percentages. Participant-level variation is expressed as a standard deviation (SD)."
+      ]
+    ],
+    "S1b_Denominators": [
+      "Table S1b. Variable availability and denominators by analysis domain",
+      [
+        "Available and unavailable counts sum to the size of each domain. Unavailable values include missing observations and measurements that failed the outcome validity rules. The weighted denominator is the sum of the four-year MEC examination weights for available observations.",
+        "Income-to-poverty ratio and education were not imputed for the descriptive table. In a domain with complete data for one DXA outcome, other DXA outcomes may remain unavailable. Counts come from TableS1_variable_denominators.csv."
+      ]
+    ],
+    "S2_Model_trajectories": [
+      "Table S2. Coefficients across models of activity measures in the common sample",
+      [
+        "D, P and S denote Daily MIMS, Peak-60 and SHARE30. All seven combinations use the same participants and covariates within each outcome. The eighth model includes covariates alone and contributes no activity coefficient.",
+        "Raw P values accompany the descriptive coefficients. The primary family covers the 12 mutually adjusted coefficients in Table S3.",
+        "Each coefficient is the outcome difference per 1 SD of the activity measure. In the reference sample of 1,810, the SDs were 3,362.025767 for Daily MIMS, 10.15529745 for Peak-60 and 0.02638633719 for SHARE30. Differences are in percentage points for body fat percentage and kg/m² for fat mass index (FMI) and appendicular lean mass index (ALMI). The 95% CIs are pointwise.",
+        "Model_trajectories_descriptive.csv contains the D, P and S terms from the primary models in all_coefficients.csv."
+      ]
+    ],
+    "S3_Bridge_models": [
+      "Table S3. Mutually adjusted associations of the three activity measures in the primary and sensitivity analyses",
+      [
+        "@common",
+        "Each scenario covers 12 tests (three measures × four outcomes). The primary scenario uses outcome-specific complete cases. MI40 uses 40 imputations of missing covariates. all4_common includes the 1,460 adolescents with complete data for all four outcomes. opportunity also adjusts for wear opportunity. wear_normalized scales Daily MIMS to 1,440 minutes.",
+        "The flex_DP tests combine the linear and nonlinear terms for D or P. Their joint tests have no single slope or slope CI. The table reports SHARE30 as a single model term.",
+        "Covariates were an age spline with a sex interaction, six-category race and ethnicity, family income-to-poverty ratio, household education, examination season and survey cycle. Each analysis retained the full MEC design for domain estimation. The sensitivity models use observations from the same survey.",
+        "@source"
+      ]
+    ],
+    "S4_FMI_quantiles": [
+      "Table S4. Conditional FMI quantile slopes and direct contrasts across quantiles",
+      [
+        "@common",
+        "The six slopes for Daily MIMS and Peak-60 at Q25, Q50 and Q75 form one family. The two Q75−Q25 slope contrasts form a separate family. Each contrast accounts for the covariance between its two slopes.",
+        "Models included Daily MIMS and Peak-60. SHARE30 was outside this analysis. The complete-case analysis included 1,494 participants and the imputation sensitivity analysis included 1,628. Both used SDs from the original 1,830-person reference sample (3,438.3028 for Daily MIMS and 10.3611552 for Peak-60).",
+        "The MI sensitivity analysis uses the corrected bootstrap covariance scaling. The quantiles describe the FMI distribution given the model covariates. They do not define groups of adolescents or estimate individual intervention effects.",
+        "@source"
+      ]
+    ],
+    "S5_Cross_validation": [
+      "Table S5. Internal cross-validation performance and paired changes between models",
+      [
+        "All models for an outcome shared each of 50 repeated fivefold splits. Primary sampling units remained intact, and folds were balanced by survey cycle. Model rows give the absolute metric. Paired increment rows give the candidate value minus the reference value.",
+        "Lower root mean squared error (RMSE) and mean absolute error (MAE) and higher R² indicate better prediction. The 2.5th and 97.5th percentiles describe variation across repeated splits. They are not confidence limits for a population parameter. The RMSE improvement fraction is the proportion of paired repeats in which the candidate model had lower RMSE.",
+        "Cross-validation evaluated internal performance conditional on the earlier feature selection. This table contains no additional multiplicity tests. Values come from results/cv/model_summary.csv and increment_summary.csv."
+      ]
+    ],
+    "S6_Curvature_shape": [
+      "Table S6. Tests for curvature in activity associations and for intensity-distribution shape",
+      [
+        "@common",
+        "Overall spline tests assess any association. Curvature tests assess departures from linearity. For Daily MIMS and Peak-60, the cumulative curvature family comprises 12 comparisons. The earlier four-comparison scope is labelled separately. SHARE30 has one four-outcome family for overall association and one for curvature.",
+        "Rows distinguish joint tests of intensity-distribution shape, individual shape splines and approximate MI diagnostics. In a one-test family, the BH-adjusted and raw P values coincide. These models estimate associations across the observed exposure range and do not identify an optimal dose or activity threshold.",
+        "@source"
+      ]
+    ],
+    "S7a_Cycle_interactions": [
+      "Table S7a. Interactions between SHARE30 and survey cycle",
+      [
+        "@common",
+        "The four interactions test the difference in the adjusted SHARE30 slope between the 2013–2014 and 2011–2012 cycles. Table S7b gives each cycle’s slope and interval. The interaction tests a difference between slopes even when both intervals include zero.",
+        "Complete-case sample sizes were 1,483 for total-body fat percentage, 1,517 for trunk fat percentage, 1,481 for FMI and 1,488 for ALMI. The contrasts compare survey cycles and do not estimate individual intervention benefit.",
+        "@source"
+      ]
+    ],
+    "S7b_Cycle_slopes": [
+      "Table S7b. Cycle-specific conditional slopes for SHARE30",
+      [
+        "The interaction models in Table S7a yield a SHARE30 slope for each cycle. Slopes are per 1 SD of SHARE30 in the 1,810-person reference domain. Units are percentage points for body fat percentage and kg/m² for FMI and ALMI.",
+        "The eight slopes are linear combinations from the interaction models. They have pointwise 95% CIs and no separate multiplicity adjustment. Use the direct interaction tests in Table S7a to assess differences between cycles.",
+        "df denotes the residual degrees of freedom used for inference. The slopes come from daily_peak_share_bridge_20261104/results/share_cycle_slopes.csv."
+      ]
+    ],
+    "S8_fPC_benchmark": [
+      "Table S8. Incremental associations of functional principal components and conventional activity measures",
+      [
+        "@common",
+        "Within each scenario, joint tests for adding fPCs to the conventional measures form a two-outcome family. The reverse joint tests and the individual exposure coefficients retain their respective cross-model families.",
+        "The benchmark uses its own sample and standardization, separate from the 1,810-person three-measure comparison. A joint test has no single effect estimate. The models being compared are nested.",
+        "@source"
+      ]
+    ],
+    "S9_Body_composition": [
+      "Table S9. Body composition and regional adiposity before and after adjustment for total fat",
+      [
+        "@common",
+        "Before adjustment for total fat, Daily MIMS and Peak-60 contribute eight coefficients across four outcomes. Four joint tests assess the additional information from fPCs. Regional models adjusted for height and a nonlinear function of total fat target a different association. Their families comprise four exposure coefficients or two joint fPC tests.",
+        "The regional MI results use imputations compatible with the corrected adjustment model. Earlier linear total-fat models and incompatible imputations are excluded. Tests of total-fat nonlinearity concern the covariate adjustment.",
+        "@source"
+      ]
+    ],
+    "S10_GMM": [
+      "Table S10. Overall tests and pairwise contrasts for Gaussian mixture model classes",
+      [
+        "@common",
+        "Each approach to class membership has two overall tests, one per outcome. The three pairwise comparisons within each of the two outcomes form one family of six. All pairwise comparisons are shown.",
+        "Classes 1, 2 and 3 represent low amplitude with later timing, intermediate amplitude with earlier timing, and high amplitude with later timing, respectively. Each contrast reports class A minus class B in percentage points of body fat. The original pairwise results did not include sample sizes.",
+        "Results are shown for modal assignment, restriction to high posterior probability, regression on class-posterior probabilities and pseudo-class draws. These analyses assess the sensitivity of exploratory class associations to uncertainty in class membership. They do not identify stable population phenotypes.",
+        "@source"
+      ]
+    ],
+    "S11a_Original_fPC": [
+      "Table S11a. Original fPC associations, secondary outcomes and sensitivity analyses",
+      [
+        "@common",
+        "The original fPC analyses were rerun using the corrected six-category RIDRETH3 race and ethnicity variable. Their outcome-specific samples differ from the 1,810-person three-measure reference domain. Rows distinguish individual fPC associations, joint tests, sex and survey-cycle interactions, and processing sensitivities.",
+        "For obesity, the primary and covariate-imputed analyses used survey-weighted modified Poisson regression with a log link. Their estimates are prevalence ratios (PRs). An odds ratio (OR) would apply to an explicitly logistic model. Continuous outcomes are reported as differences.",
+        "Some joint and interaction tests do not yield a single coefficient. Interaction tests assess differences directly across groups. These earlier analyses provide context for the comparisons in Tables S2 and S3.",
+        "@source"
+      ]
+    ],
+    "S11b_Metric_correspondence": [
+      "Table S11b. Correspondence between fPCs and conventional activity measures",
+      [
+        "@common",
+        "The 204 coefficients form one test family spanning all activity measures and fPCs. Coefficients and CIs are in units of the activity measure’s SD. The table also gives estimates in the original units, the mean and the SD of each measure.",
+        "These associations describe the activity patterns captured by each fPC. Table S8 addresses the separate question of whether fPCs add information about adiposity beyond conventional measures.",
+        "@source"
+      ]
+    ],
+    "S12_Family_registry": [
+      "Table S12. Registry of multiple-testing families",
+      [
+        "The registry contains 135 family definitions covering primary analyses, sensitivity analyses and earlier overlapping scopes. Counts below a threshold refer to tests within each family. Some families share tests.",
+        "BH reporting was harmonized on 5 November 2026, after the results were available. The original protocols and results are preserved. The label historical_scope_only marks a previous definition retained for reference. Interpretation follows the designated family for each analysis.",
+        "Separate within-family BH adjustments control the false discovery rate within each family. The reported adjustments do not extend across the full history of feature and model selection. Family definitions come from FAMILY_REGISTRY.csv."
+      ]
+    ],
+    "S13a_Candidate_ledger": [
+      "Table S13a. Historical candidate–outcome tests in two families of 84 comparisons",
+      [
+        "@common",
+        "Each family contains 84 candidate–outcome comparisons. One tests candidate main-effect blocks and the other tests candidate-by-cycle interactions. The 168 entries retain their original family assignments.",
+        "For a failed or unavailable test, the original accounting rule allows an adjustment input of 1. The raw P field remains distinct. The register retains failed tests and null results.",
+        "The register documents the candidate exploration that preceded subsequent feature selection.",
+        "@source"
+      ]
+    ],
+    "S13b_P2_followup": [
+      "Table S13b. Follow-up SHARE30 tests against the original activity comparators",
+      [
+        "@common",
+        "The 68 tests form 22 families. The original comparator used awake activity quantity, intensity gradient and M60. M60 is the 60th-highest minute value. Peak-60 is the mean of the 60 highest minute values.",
+        "The samples and covariates differ from the three-measure comparison. J denotes a joint block. A and R identify single candidates. Model terms and family IDs identify each test. Blank effect estimates and sample sizes indicate quantities absent from the underlying export.",
+        "Tests come from question_led_successor_v1/P2/tests_all_families.csv and the harmonized results ledger."
+      ]
+    ],
+    "Source_Map": [
+      "Source files and record identifiers",
+      [
+        "Each source ID identifies a file in the aggregate/ directory of GitHub release v1.0.0 [30]. Paths are relative to this directory. Use the SHA-256 checksums to verify the input files after a rerun.",
+        "The index links the workbook inputs and earlier aggregate estimates. CSV record numbers count data rows, beginning at 1 after the header. Participant records and fitted model objects are outside the scope of this index."
+      ]
+    ]
+  }
+}

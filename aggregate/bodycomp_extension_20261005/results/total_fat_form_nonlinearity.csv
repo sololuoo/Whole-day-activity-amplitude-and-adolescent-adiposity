@@ -1,0 +1,3 @@
+statistic,numerator_df,denominator_df,p_raw,covariance_condition,status,outcome
+64.6185127202456,1,8,4.21817836318087e-05,1,ESTIMABLE,logvat
+36.063749453542,1,8,0.000321485742092111,1,ESTIMABLE,ag

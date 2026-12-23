@@ -1,0 +1,9 @@
+outcome,cycle,estimate,lower_95,upper_95,df,interpretation
+total_fat,2011-2012,0.481632432692419,-0.674323761251669,1.63758862663651,9,Conditional S slope from prespecified interaction model; pointwise CI; no new P-value family
+total_fat,2013-2014,-0.838528206197809,-2.00759599825602,0.3305395858604,9,Conditional S slope from prespecified interaction model; pointwise CI; no new P-value family
+trunk_fat,2011-2012,0.0804824911568836,-1.81536755602165,1.97633253833542,9,Conditional S slope from prespecified interaction model; pointwise CI; no new P-value family
+trunk_fat,2013-2014,-0.98795805056826,-2.54016272975591,0.564246628619386,9,Conditional S slope from prespecified interaction model; pointwise CI; no new P-value family
+fmi,2011-2012,0.299933551736939,-0.287291555681962,0.887158659155841,9,Conditional S slope from prespecified interaction model; pointwise CI; no new P-value family
+fmi,2013-2014,-0.528632906672179,-1.14195987185798,0.0846940585136221,9,Conditional S slope from prespecified interaction model; pointwise CI; no new P-value family
+almi,2011-2012,0.0100117303149771,-0.186924396523475,0.206947857153429,9,Conditional S slope from prespecified interaction model; pointwise CI; no new P-value family
+almi,2013-2014,-0.204274477535822,-0.42932953257649,0.0207805775048461,9,Conditional S slope from prespecified interaction model; pointwise CI; no new P-value family

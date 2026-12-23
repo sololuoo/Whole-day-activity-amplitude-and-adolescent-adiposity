@@ -1,0 +1,114 @@
+stage: 14
+title: "Independent secondary-outcome domains: BMI-z, waist-to-height ratio, and obesity"
+frozen_on: "2026-08-24"
+status: "FROZEN_BEFORE_MODEL_RESULTS"
+
+scientific_role:
+  primary_evidence: "Previously frozen continuous fPC1-fPC4 associations with DXA total and trunk fat"
+  current_role: "Secondary adiposity outcomes; interpretation must not displace DXA findings"
+  prohibited: ["outcome-informed exposure redefinition", "GMM-based primary inference", "causal language"]
+
+population:
+  main_age_definition: "RIDEXAGM 144-239 completed months"
+  sensitivity_age_definition: "RIDAGEYR 12-19 years"
+  exposure_gate: "frozen exposure_eligible and frozen fpc_svy_z1-fpc_svy_z4"
+  survey_frame: "full MEC frame before outcome-specific subsetting"
+
+outcomes:
+  bmiz:
+    domain: "exposure eligible; nonmissing positive BMXBMI; RIDEXAGM 144-239; sex 1/2"
+    main: "CDC 2000 BMI-for-age z score from LMS, matching age at RIDEXAGM + 0.5 months"
+    sensitivity:
+      - "CDC 2022 extended BMI-for-age z score"
+      - "percent of CDC 95th percentile (%BMIp95)"
+      - "exclude CDC biologically implausible original BMI-z (<-4 or >8)"
+    family: "survey-weighted Gaussian"
+  whtr:
+    domain: "exposure eligible; finite BMXWAIST/BMXHT; BMXWAIST>0; BMXHT>0"
+    main: "BMXWAIST (cm) / BMXHT (cm)"
+    sensitivity: ["log waist-to-height ratio"]
+    family: "survey-weighted Gaussian"
+  obesity:
+    domain: "exposure eligible; BMDBMIC in 1-4"
+    main: "BMDBMIC == 4"
+    crosscheck: "custom CDC 2000 BMI percentile >=95th"
+    family: "survey-weighted modified Poisson with log link; report prevalence ratios"
+    sensitivity: "survey-weighted logistic; report odds ratios and never relabel as prevalence ratios"
+
+cdc_reference:
+  completed_month_offset: 0.5
+  original_lms:
+    file: "metadata/stage14_cdc_reference/bmiagerev.csv"
+    url: "https://www.cdc.gov/growthcharts/data/zscore/bmiagerev.csv"
+    sha256: "cbeea0e8d500ee15c652f3fdc45bcd02cb9c15d4d1e86f4d8048bbfea8d166e5"
+  extended_2022:
+    file: "metadata/stage14_cdc_reference/bmi-age-2022.csv"
+    url: "https://www.cdc.gov/growthcharts/data/extended-bmi/bmi-age-2022.csv"
+    sha256: "7f416a213157a5209bb6cbfd1b19292510248f3f31fe43c9ff63f6d8e39f7890"
+  independent_code:
+    file: "metadata/stage14_cdc_reference/cdcanthro.R"
+    url: "https://raw.githubusercontent.com/CDC-DNPAO/CDCAnthro/main/cdcanthro.R"
+    sha256: "c4f3e388cd26ba492b971f78bd5ea1494406905f4ab76845d3d460b6fed257a4"
+
+domains:
+  rule: "Each outcome has its own domain and complete-case flag; no common super-complete case"
+  outcome_values: "never imputed"
+  covariates: "main complete-case analysis plus 40-imputation covariate-only sensitivity"
+
+model:
+  exposure_terms: [fpc_svy_z1, fpc_svy_z2, fpc_svy_z3, fpc_svy_z4]
+  adjustment: "ns(age_years_exam, frozen internal knots and boundary knots)*sex + race + continuous PIR + five-level household education + season + cycle"
+  reference_levels:
+    sex: Male
+    race: Non-Hispanic White
+    education: High school/GED
+    season: Nov-Apr
+    cycle: 2011-2012
+  survey:
+    ids: SDMVPSU
+    strata: SDMVSTRA
+    weight: WTMEC4YR
+    nest: true
+    lonely_psu: adjust
+  multiplicity:
+    component_family: "12 main fPC coefficients across the three outcomes; Benjamini-Hochberg FDR"
+    joint_family: "three pre-specified four-df joint fPC tests; Benjamini-Hochberg FDR"
+    sensitivities: "effect-size concordance and nominal p-values; descriptive, not a second discovery family"
+
+sensitivity_package:
+  covariate_mi: 40
+  nonlinearity: "one fPC at a time as a 3-df natural spline; 2-df survey Wald test for nonlinear component"
+  influence: "exclude participants with any absolute frozen survey-standardized fPC >4"
+  sex_heterogeneity: "joint four-df fPC-by-sex test per outcome, plus sex-specific slopes; BH over three joint tests"
+  cycle_consistency: "joint four-df fPC-by-cycle test and cycle-specific slopes; descriptive interaction evidence"
+  selection_weighting: "stabilized inverse-probability weighting for valid PAX trajectory selection, with 1st/99th percentile trimming; do not fit an over-parameterized second-stage anthropometry-response model when only 21 BMI and 53 WHtR values are unavailable"
+  probability_check: "flag any modified-Poisson fitted obesity probability outside [0,1]"
+
+stopping_rules:
+  - "Stop if any frozen exposure hash guard fails"
+  - "Stop if full MEC design does not contain 19151 records or 32 design df"
+  - "Stop if a primary model is rank deficient or has nonpositive residual design df"
+  - "Stop if CDC reference checksums do not match"
+  - "Do not force agreement between BMDBMIC and custom CDC coding; report discrepancies"
+
+figures:
+  backend: R
+  formats: [pdf, svg]
+  base_font_pt: 7
+  full_width_mm: 183
+  palette:
+    fpc1: "#0F4D92"
+    fpc2: "#42949E"
+    fpc3: "#9A4D8E"
+    fpc4: "#D27D50"
+  main:
+    - "domain/sample and weighted outcome distributions"
+    - "continuous-fPC estimates for all three outcomes"
+    - "adjusted association curves"
+    - "sex-specific estimates"
+    - "sensitivity concordance"
+  rules:
+    - "common fPC colors across every figure"
+    - "effect scales and reference lines explicitly labelled"
+    - "no significance stars and no health-valued colors"
+    - "all figure data exported as CSV"

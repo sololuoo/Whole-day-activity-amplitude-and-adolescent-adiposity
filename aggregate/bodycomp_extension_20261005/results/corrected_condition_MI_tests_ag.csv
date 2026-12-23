@@ -1,0 +1,3 @@
+statistic,numerator_df,denominator_df,p_raw,status,covariance_condition,method,outcome,model,scenario,n
+0.238460934004192,2,6.54276637637498,0.794398231213188,ESTIMABLE,4.17257783299553,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,ag,M2,corrected_condition_compatible_MI40,1619
+1.8556321519554,4,2.85443738193872,0.326319923859609,ESTIMABLE,35.7073880957102,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,ag,M4,corrected_condition_compatible_MI40,1619

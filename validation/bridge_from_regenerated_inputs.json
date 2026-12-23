@@ -1,0 +1,182 @@
+{
+  "status": "PASS",
+  "scope": "New-input bridge primary and independent numeric verification only; no MI/CV",
+  "run_directory": "checkpoint_run/bridge_from_new_inputs",
+  "comparison_reference": "checkpoint_run/parent_replay/results",
+  "started_unix": 1795255811.7194836,
+  "input_files": {
+    "checkpoint_run/portable_replay/stages/bodycomp_extension_20261005/private_derived/stageA.rds": "268592d0a34355d634935b0a32fc929fcc3f2305d019de619de5ddb21c315c9b",
+    "checkpoint_run/share_rebuild_private/share_model_frame.rds": "84cc3e9df5f18e107e93bc7fd879308349df01288620380b4474f7f550f17e7a",
+    "checkpoint_run/portable_replay/stages/fpc_mims_benchmark_20260929/private_derived/benchmark_model_objects.rds": "9d5770b46fde41215ef3861ec32f64f7565f0fba1d088786cb95a61a80326701"
+  },
+  "new_scientific_rules": false,
+  "scripts": {
+    "analysis.R": {
+      "original_sha256": "93f7c2a91f01c3213d0a4f807112fa56537978d668181e786626a025eee3e921",
+      "staged_sha256": "78320e1fd6cf7d711e991fc9412d5188fe9740a63e4bfb811b2a34e6c64f9a33"
+    },
+    "independent_verify.R": {
+      "original_sha256": "a40bc7d0224b4752966037201b07ab57fbcfd0377e63385678fb2b47e9d2a791",
+      "staged_sha256": "a40bc7d0224b4752966037201b07ab57fbcfd0377e63385678fb2b47e9d2a791"
+    }
+  },
+  "adaptation": "Exactly three input absolute paths; independent verifier unchanged",
+  "primary_completion": {
+    "completed": true,
+    "models": 160,
+    "three_metric_exposure_n": 1810,
+    "all4_common_n": 1460,
+    "input_hashes_unchanged": true,
+    "statistical_significance_not_a_progression_criterion": true
+  },
+  "independent_verification": {
+    "completed": true,
+    "numeric_agreement": true,
+    "models": 160,
+    "primary_models": 32,
+    "max_absolute_differences": {
+      "matrix": 0,
+      "coefficient": 4.256150987203e-12,
+      "covariance": 1.0508927061891882e-11,
+      "se": 1.0551559626037488e-12,
+      "ci": 6.430411758628907e-12,
+      "p": 7.682743330406083e-13,
+      "holm": 6.294964549624638e-14,
+      "fit": 6.217248937900877e-15
+    },
+    "method": "Independently constructed formulas, weighted normal equations, full-frame zero-score stratified PSU sandwich, manual Holm; no producer helper or svyglm used.",
+    "limitations": [
+      "No reprocessing of raw minutes or DXA source data",
+      "Shares base R model.matrix and splines::ns",
+      "Numeric agreement is not causal identification or external validation",
+      "Numerical tolerance concerns arithmetic equivalence, not a research progression threshold"
+    ]
+  },
+  "comparisons": [
+    {
+      "file": "all_coefficients.csv",
+      "rows": 3536,
+      "columns": 11,
+      "keys": [
+        "outcome",
+        "scenario",
+        "model",
+        "term"
+      ],
+      "identity_and_column_match": true,
+      "max_absolute_numeric_difference": 1.0302869668521453e-13,
+      "max_difference_column": "estimate",
+      "maximum_by_column": {
+        "estimate": 1.0302869668521453e-13,
+        "se": 1.021405182655144e-14,
+        "lower_95": 9.947598300641403e-14,
+        "upper_95": 9.947598300641403e-14,
+        "p_raw": 2.9976021664879227e-15,
+        "n": 0.0,
+        "df": 0.0
+      },
+      "different_numeric_cell_count": 1946,
+      "outside_existing_arithmetic_tolerance": 0,
+      "current_sha256": "5c88df654f73b8c4e8da36936d9e6d8672bc63d10bd4ebf5e5f59fe7c5b4779d",
+      "reference_sha256": "1688f53717299f57636fd3fd2010b11dd2f3014391ee45909dc53e7815ca97d9"
+    },
+    {
+      "file": "increment_tests.csv",
+      "rows": 60,
+      "columns": 14,
+      "keys": [
+        "outcome",
+        "scenario",
+        "model",
+        "term"
+      ],
+      "identity_and_column_match": true,
+      "max_absolute_numeric_difference": 1.021405182655144e-14,
+      "max_difference_column": "estimate",
+      "maximum_by_column": {
+        "estimate": 1.021405182655144e-14,
+        "se": 9.992007221626409e-16,
+        "lower_95": 1.021405182655144e-14,
+        "upper_95": 3.094746681142624e-15,
+        "p_raw": 2.9976021664879227e-15,
+        "n": 0.0,
+        "df": 0.0,
+        "comparison": 0.0,
+        "df_num": 0.0,
+        "p_holm12": 2.9976021664879227e-15
+      },
+      "different_numeric_cell_count": 156,
+      "outside_existing_arithmetic_tolerance": 0,
+      "current_sha256": "b8fafada55081abfaeda00ec4c18bb3a0305f2cbb38e3a92062172b84ee57b87",
+      "reference_sha256": "d7d60eff676e91ac6b75c93f4c9b2b1f4a93d06e426ee8c423559010ce6057d3"
+    },
+    {
+      "file": "sample_flow.csv",
+      "rows": 4,
+      "columns": 8,
+      "keys": [
+        "outcome"
+      ],
+      "identity_and_column_match": true,
+      "max_absolute_numeric_difference": 0.0,
+      "max_difference_column": null,
+      "maximum_by_column": {
+        "exposure_original": 0.0,
+        "three_metric_n": 0.0,
+        "outcome_valid": 0.0,
+        "cc_n": 0.0,
+        "all4_common_n": 0.0,
+        "missing_covariates": 0.0,
+        "excluded_missing_share": 0.0
+      },
+      "different_numeric_cell_count": 0,
+      "outside_existing_arithmetic_tolerance": 0,
+      "current_sha256": "1fa0ff1f031a7f6a88dab3e89970ee1708f6a58619782bfa5a325be601b29c1e",
+      "reference_sha256": "1fa0ff1f031a7f6a88dab3e89970ee1708f6a58619782bfa5a325be601b29c1e"
+    }
+  ],
+  "sample_flow": [
+    {
+      "outcome": "total_fat",
+      "exposure_original": "1830",
+      "three_metric_n": "1810",
+      "outcome_valid": "1614",
+      "cc_n": "1483",
+      "all4_common_n": "1460",
+      "missing_covariates": "131",
+      "excluded_missing_share": "16"
+    },
+    {
+      "outcome": "trunk_fat",
+      "exposure_original": "1830",
+      "three_metric_n": "1810",
+      "outcome_valid": "1652",
+      "cc_n": "1517",
+      "all4_common_n": "1460",
+      "missing_covariates": "135",
+      "excluded_missing_share": "16"
+    },
+    {
+      "outcome": "fmi",
+      "exposure_original": "1830",
+      "three_metric_n": "1810",
+      "outcome_valid": "1612",
+      "cc_n": "1481",
+      "all4_common_n": "1460",
+      "missing_covariates": "131",
+      "excluded_missing_share": "16"
+    },
+    {
+      "outcome": "almi",
+      "exposure_original": "1830",
+      "three_metric_n": "1810",
+      "outcome_valid": "1620",
+      "cc_n": "1488",
+      "all4_common_n": "1460",
+      "missing_covariates": "132",
+      "excluded_missing_share": "16"
+    }
+  ],
+  "input_hashes_unchanged": true,
+  "elapsed_seconds": 59.75672435760498
+}

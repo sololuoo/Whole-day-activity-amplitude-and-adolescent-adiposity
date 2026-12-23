@@ -1,0 +1,3 @@
+statistic,numerator_df,denominator_df,p_raw,analysis,outcome,n_model,p_holm
+0.82436621347406,4,5,0.561928593225406,fpc_by_cycle_interaction,total_fat,1496,1
+0.639137770485735,4,5,0.657358152560974,fpc_by_cycle_interaction,trunk_fat,1530,1

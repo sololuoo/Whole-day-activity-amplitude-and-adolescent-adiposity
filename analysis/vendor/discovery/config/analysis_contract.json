@@ -1,0 +1,43 @@
+{
+  "framework": "Quantity-Intensity-Timing-Regularity",
+  "primary_outcomes": ["total_fat", "trunk_fat"],
+  "primary_quantity": "overall_valid_wake_mean_mims",
+  "primary_intensity_candidates": ["intensity_gradient", "M60"],
+  "primary_regularity_candidates": ["interdaily_stability", "intradaily_variability"],
+  "stage2_forbidden_tokens": ["total_fat", "trunk_fat", "BMI", "waist", "obesity"],
+  "coverage_gate": {
+    "exposure_cohort": 0.80,
+    "each_primary_domain": 0.70,
+    "both_cycles_required": true
+  },
+  "within_block_max_abs_correlation": 0.85,
+  "timing_retention": {
+    "representation": "square_root_normalized_density",
+    "max_components": 3,
+    "cumulative_variance": 0.60,
+    "minimum_component_variance": 0.05
+  },
+  "timing_stability": {
+    "cycle_loading_correlation": 0.60,
+    "cycle_max_subspace_angle_deg": 35,
+    "bootstrap_replicates": 200,
+    "bootstrap_median_loading_correlation": 0.80,
+    "bootstrap_q025_loading_correlation": 0.50
+  },
+  "timing_quantity_max_abs_correlation": 0.20,
+  "timing_quantity_residualization_spline_df": 3,
+  "minimum_residual_df": 8,
+  "primary_multiplicity": {
+    "family": "timing_global_tests_across_two_outcomes",
+    "method": "Holm",
+    "alpha": 0.05
+  },
+  "secondary_multiplicity": {
+    "family": "intensity_and_regularity_global_tests",
+    "method": "Benjamini-Hochberg",
+    "q": 0.05
+  },
+  "localization_requires_timing_gate": true,
+  "full_pipeline_bootstrap_replicates": 200,
+  "causal_language_allowed": false
+}

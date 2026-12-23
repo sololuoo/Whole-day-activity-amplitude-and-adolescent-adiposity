@@ -1,0 +1,7 @@
+library(data.table)
+cat('STATUS\n');print(jsonlite::fromJSON('results/ANALYSIS_COMPLETE.json'))
+cat('MAIN_INCREMENTAL_AND_SENSITIVITY_TESTS\n');print(fread('results/joint_tests.csv')[comparison=='fpc_given_conventional',.(scenario,outcome,n,statistic,numerator_df,denominator_df,p_raw,p_holm_main,status,covariance_condition)])
+cat('IN_SAMPLE_FIT_CHANGES_NOT_PREDICTION\n');print(fread('results/within_sample_fit_change.csv'))
+cat('FPC1_AND_CONVENTIONAL_ESTIMATES\n');print(fread('results/exposure_effects.csv')[scenario=='complete_case'&term%in%c('fpc_svy_z1','daily_mims_z','peak60_mims_z'),.(outcome,model,term,estimate,lower_95,upper_95,p_raw,interpretation_status)])
+cat('EXPOSURE_CORRELATION\n');print(fread('results/exposure_weighted_correlation.csv'))
+cat('ORIGINAL_REPLICATION\n');print(fread('diagnostics/original_model_replication.csv'))

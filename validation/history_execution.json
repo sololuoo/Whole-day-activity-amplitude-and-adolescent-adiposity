@@ -1,0 +1,31 @@
+{
+  "feature_source": "computed_from_core_minutes in minute_rebuild",
+  "candidate_models": "refitted in full_stage7 using the newly generated Stage 6 inputs",
+  "P2": "refitted",
+  "checkpoint_inputs": {
+    "candidate_features.parquet": {
+      "parent_stage": "minute_rebuild",
+      "server_source": "checkpoint_run/parent_replay/history_test/minute_rebuild/discovery/results/stage6/candidate_features.parquet",
+      "sha256": "5009ba3d0883a7a445cbc6cc3f18aaf4a5bd8941f7b4b5d6f47e667c9d8e864a"
+    },
+    "daily_candidate_features.parquet": {
+      "parent_stage": "minute_rebuild",
+      "server_source": "checkpoint_run/parent_replay/history_test/minute_rebuild/discovery/results/stage6/daily_candidate_features.parquet",
+      "sha256": "65c554ad34cc923322c15dcfb4f0409473e8742675e6c94f3e99d3468d6a8de6"
+    },
+    "day_positive_minute_counts.parquet": {
+      "parent_stage": "minute_rebuild",
+      "server_source": "checkpoint_run/parent_replay/history_test/minute_rebuild/discovery/results/stage6/day_positive_minute_counts.parquet",
+      "sha256": "1c977dc5ad0587ef50f8f5822e38c1f709bef23b0c308446d822600c9c5eca7c"
+    },
+    "candidate_exclusion_ledger.csv": {
+      "parent_stage": "minute_rebuild",
+      "server_source": "checkpoint_run/parent_replay/history_test/minute_rebuild/discovery/results/stage6/candidate_exclusion_ledger.csv",
+      "sha256": "4712d833b8fdd7cb5af79e12c9477268b5d19a27710eee4ecec13d165e746364"
+    }
+  },
+  "output_sha256": {
+    "historical_84pair_multiplicity_ledger.csv": "e178d5e287a3d79bff6faba08045b538923afeb10958e38652c3be645363779d",
+    "tests_all_families.csv": "d77c524d2d65c8e17380cfb5ff82b4e2351ab0aa7b8db541cb50230337b57aed"
+  }
+}

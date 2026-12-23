@@ -1,0 +1,3 @@
+statistic,numerator_df,denominator_df,p_raw,analysis,outcome,n_model,p_holm
+7.98735943800743,4,9,0.00493453245929296,logit_fat_fraction,total_fat,1496,0.00829952267661224
+8.40954295744526,4,9,0.00414976133830612,logit_fat_fraction,trunk_fat,1530,0.00829952267661224

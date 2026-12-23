@@ -1,0 +1,27 @@
+contract_version: 3
+status: frozen_submission_assembly
+supplementary_tables: [S1, S2, S3, S4, S5, S6, S7, S8]
+supplementary_figures: [S1, S2, S3, S4, S5, S6, S7]
+mapping_file: config/supplementary_S1_S8_map_v1.csv
+excluded_mapping_roles: [figure]
+output_root: results/manuscript_integration/supplementary_v3_ridreth3
+figure_output_root: figures/manuscript_integration/supplementary_figures_v3_ridreth3
+figure_result_root: results/manuscript_integration/supplementary_figures_v3_ridreth3
+manuscript_output_root: results/manuscript_integration/manuscript_text_v3_ridreth3
+main_evidence_chain:
+  tables: [Table 1, Table 2]
+  figures: [Figure 1, Figure 2, Figure 3]
+  gmm_role: visualization_and_interpretation_only
+  gmm_dxa_placement: Supplementary Table S5 and Supplementary Figure S3
+  stage14_forest_placement: Supplementary Figure S2
+expected_documents:
+  - results/manuscript_integration/supplementary_v3_ridreth3/Supplementary_Tables_S1-S8_index.md
+  - results/manuscript_integration/supplementary_v3_ridreth3/supplementary_file_manifest.csv
+  - results/manuscript_integration/supplementary_figures_v3_ridreth3/Supplementary_Figure_Legends_S1-S7.md
+  - results/manuscript_integration/supplementary_figures_v3_ridreth3/supplementary_figure_manifest.csv
+  - results/manuscript_integration/supplementary_figures_v3_ridreth3/supplementary_source_manifest.csv
+  - results/manuscript_integration/supplementary_figures_v3_ridreth3/qa/scientific_validation.json
+  - results/manuscript_integration/supplementary_figures_v3_ridreth3/qa/effective_export_audit.json
+  - results/manuscript_integration/manuscript_text_v3_ridreth3/terminology_ledger.md
+  - results/manuscript_integration/manuscript_text_v3_ridreth3/result_allocation_and_crossrefs.md
+  - results/manuscript_integration/manuscript_text_v3_ridreth3/abstract_results_crossrefs_draft.md

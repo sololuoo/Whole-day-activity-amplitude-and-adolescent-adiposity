@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checks": [
+    "quantile_coefficients.csv:primary",
+    "quantile_coefficients.csv:wear_normalized",
+    "quantile_heterogeneity.csv:primary",
+    "quantile_heterogeneity.csv:wear_normalized",
+    "MI_quantile_coefficients.csv:MI40",
+    "MI_quantile_heterogeneity.csv:MI40",
+    "metadata-derived scale correction: factor 1.0015090467351773",
+    "corrected first399/first499 MC screens"
+  ],
+  "max_t_two_sided_p_difference": 3.6637359812630166e-15,
+  "covariance_contrast_checks": [
+    "primary",
+    "wear_normalized"
+  ],
+  "MI_checks": [
+    "authoritative corrected MI directory",
+    "T=U+1.025B all36cells",
+    "cross-tau contrasts",
+    "scalar Barnard-Rubin df",
+    "within/between variances",
+    "lambda"
+  ],
+  "figure_source_checks": [
+    "quantile_coefficients.csv",
+    "quantile_heterogeneity.csv"
+  ],
+  "boundary": "Aggregate independent audit; no raw-data reanalysis. Replicate fitting is checked from retained audit records, not independently rerun."
+}

@@ -1,0 +1,6 @@
+source('@STAGE_ROOT@/fpc_mims_benchmark_20260929/benchmark_utils.R')
+obj<-readRDS('private_derived/stageB.rds');f<-obj$f;full<-obj$full;C<-obj$C;options(survey.lonely.psu='adjust')
+wq<-function(x,w,p){o<-order(x);approx(cumsum(w[o])/sum(w),x[o],xout=p,rule=2,ties='ordered')$y};rcs<-function(x,k){t<-function(a)pmax(a,0)^3;(t(x-k[1])-t(x-k[2])*(k[3]-k[1])/(k[3]-k[2])+t(x-k[3])*(k[2]-k[1])/(k[3]-k[2]))/(k[3]-k[1])^2}
+ref<-f$ok_fmi%in%TRUE;k<-wq(f$logfat[ref],f$WTMEC4YR[ref],c(.1,.5,.9));full$variables$fat_nonlinear<-rcs(f$logfat,k);co<-jt<-list()
+for(y in c('logvat','ag')){mask<-f[[paste0('ok_',y)]]%in%TRUE&f$ok_fmi%in%TRUE&f$main_covariates_complete_encoded%in%TRUE;ds<-full[mask,];m<-svyglm(benchmark_formula(y,paste(C,'+ logheight + logfat + fat_nonlinear'),'M2'),ds);model_sample_guard(m,ds,y);stopifnot(m$df.residual>0,qr(model.matrix(m))$rank==ncol(model.matrix(m)));z<-coefficient_table(m);z[,`:=`(outcome=y,scenario='total_fat_RCS_form_sensitivity',model='M2',n=nrow(ds$variables))];co[[y]]<-z;t<-as.data.table(wald_block(m,'fat_nonlinear'));t[,outcome:=y];jt[[y]]<-t}
+fwrite(rbindlist(co),'results/total_fat_form_coefficients.csv');fwrite(rbindlist(jt),'results/total_fat_form_nonlinearity.csv');fwrite(data.table(knot10=k[1],knot50=k[2],knot90=k[3],reference_domain='Valid FMI exposure cohort; log fat kg'),'results/total_fat_form_knots.csv')

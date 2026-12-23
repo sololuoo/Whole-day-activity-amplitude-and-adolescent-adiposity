@@ -1,0 +1,141 @@
+{
+  "version": "1.0.2-outcome-blind-bootstrap-quantile-calibration-amendment",
+  "frozen_before_new_stage5_outcome_models": true,
+  "frozen_date": "2026-09-01",
+  "stage3_decision_sha256": "2ee9235e2227d7ea8597013c8288dca5afaf5cf7190e641ca4effb2b3917ada8",
+  "gate_adaptation": {
+    "timing_pass": false,
+    "intensity_pass": true,
+    "regularity_pass": false,
+    "timing_outcome_testing_allowed": false,
+    "supported_block_for_robustness": ["intensity_gradient", "M60"]
+  },
+  "estimand": "Cross-sectional survey-weighted difference in DXA fat percentage associated with a one-SD difference in intensity architecture conditional on overall valid-wake activity quantity and prespecified covariates",
+  "target_population": "US adolescents aged 12-19 years represented by NHANES 2011-2014 MEC, accelerometer, and outcome domains",
+  "independent_unit": "participant",
+  "outcomes": [
+    {"label": "total_fat", "field": "DXDTOPF", "unit": "percentage_points"},
+    {"label": "trunk_fat", "field": "DXDTRPF", "unit": "percentage_points"}
+  ],
+  "primary_model": {
+    "quantity": "survey-weight standardized equal-day mean valid-wake MIMS",
+    "intensity": ["survey-weight standardized intensity gradient", "survey-weight standardized M60"],
+    "covariates": ["frozen natural-spline age", "sex", "RIDRETH3 six-category", "INDFMPIR linear", "season", "cycle"],
+    "survey_weight": "WTMEC4YR",
+    "strata": "SDMVSTRA",
+    "psu": "SDMVPSU",
+    "construct_design_before_domain_subset": true,
+    "minimum_residual_design_df": 8
+  },
+  "one_factor_at_a_time_default": true,
+  "scenario_registry": {
+    "primary_raw_quantity": {"family": "positive_control", "changed_element": "none", "role": "exact_reproduction"},
+    "log1p_quantity": {"family": "quantity_form", "changed_element": "replace raw Quantity z-score with log1p Quantity z-score", "role": "robustness"},
+    "gradient_lower_p005": {"family": "intensity_definition", "changed_element": "gradient lower limit p0.5 instead of p1", "role": "robustness"},
+    "gradient_lower_p020": {"family": "intensity_definition", "changed_element": "gradient lower limit p2 instead of p1", "role": "robustness"},
+    "gradient_upper_p990": {"family": "intensity_definition", "changed_element": "gradient upper limit p99 instead of p99.5", "role": "robustness"},
+    "gradient_upper_p999": {"family": "intensity_definition", "changed_element": "gradient upper limit p99.9 instead of p99.5", "role": "robustness"},
+    "gradient_grid_15": {"family": "intensity_definition", "changed_element": "15 instead of 25 log-spaced gradient thresholds", "role": "robustness"},
+    "gradient_grid_35": {"family": "intensity_definition", "changed_element": "35 instead of 25 log-spaced gradient thresholds", "role": "robustness"},
+    "replace_m60_m30": {"family": "intensity_definition", "changed_element": "M30 instead of M60 in the two-metric block", "role": "robustness"},
+    "replace_m60_m120": {"family": "intensity_definition", "changed_element": "M120 instead of M60 in the two-metric block", "role": "robustness"},
+    "replace_m60_tail_share": {"family": "intensity_definition", "changed_element": "share above the survey-weighted p90 threshold instead of M60", "role": "robustness"},
+    "valid_day_18h": {"family": "accelerometer_definition", "changed_element": "valid-day threshold 1080 instead of 1200 valid minutes", "role": "robustness"},
+    "minimum_days_3": {"family": "accelerometer_definition", "changed_element": "minimum 3 instead of 4 valid days", "role": "robustness"},
+    "minimum_days_5": {"family": "accelerometer_definition", "changed_element": "minimum 5 instead of 4 valid days", "role": "robustness"},
+    "exclude_transition": {"family": "accelerometer_definition", "changed_element": "exclude PAX transition minutes from validity and valid-wake metrics", "role": "robustness"},
+    "full_adjustment": {"family": "model_specification", "changed_element": "frozen age-by-sex and household-education full adjustment", "role": "robustness"},
+    "influential_psu_exclusion": {"family": "influence", "changed_element": "exclude the single PSU group with the largest standardized Intensity coefficient change, separately by outcome", "role": "diagnostic"},
+    "mi_covariates": {"family": "missingness", "changed_element": "40-fold established outcome-specific covariate MI for PIR", "role": "robustness"},
+    "selection_weighted_cc": {"family": "selection", "changed_element": "established trimmed two-stage selection weights with complete-case covariates", "role": "robustness"},
+    "selection_weighted_mi": {"family": "selection_missingness", "changed_element": "established selection weights plus 40-fold covariate MI", "role": "robustness"},
+    "intensity_by_sex": {"family": "heterogeneity", "changed_element": "joint two-df Intensity-by-sex interaction", "role": "secondary_diagnostic"},
+    "intensity_by_age": {"family": "heterogeneity", "changed_element": "joint two-df Intensity-by-centered-linear-age interaction", "role": "secondary_diagnostic"},
+    "intensity_by_cycle": {"family": "heterogeneity", "changed_element": "joint two-df Intensity-by-cycle interaction", "role": "secondary_diagnostic"},
+    "intensity_quadratic_block": {"family": "functional_form", "changed_element": "joint squared Intensity terms added to the primary model", "role": "secondary_diagnostic"}
+  },
+  "gradient_definitions": {
+    "primary": {"lower_quantile": 0.01, "upper_quantile": 0.995, "threshold_count": 25},
+    "quantiles_are_survey_weighted_valid_wake_minutes_with_equal_participant_weight_across_valid_days": true,
+    "daily_gradient": "OLS slope of log cumulative minutes above threshold on log threshold; participant metric is the strict equal-day mean",
+    "zero_minutes_excluded_from_gradient_fit": true
+  },
+  "accelerometer_scenarios": {
+    "primary": {"valid_day_minutes": 1200, "minimum_valid_days": 4, "exclude_transition": false},
+    "valid_day_18h": {"valid_day_minutes": 1080, "minimum_valid_days": 4, "exclude_transition": false},
+    "minimum_days_3": {"valid_day_minutes": 1200, "minimum_valid_days": 3, "exclude_transition": false},
+    "minimum_days_5": {"valid_day_minutes": 1200, "minimum_valid_days": 5, "exclude_transition": false},
+    "exclude_transition": {"valid_day_minutes": 1200, "minimum_valid_days": 4, "exclude_transition": true}
+  },
+  "heterogeneity": {
+    "inference": "explicit_joint_interaction_tests",
+    "members": ["total_fat:sex", "trunk_fat:sex", "total_fat:age", "trunk_fat:age", "total_fat:cycle", "trunk_fat:cycle"],
+    "family_size": 6,
+    "method": "BH",
+    "q": 0.05,
+    "minimum_residual_design_df": 8,
+    "subgroup_significance_comparison_prohibited": true
+  },
+  "sensitivity_inference": {
+    "discovery_claims_from_sensitivity_scenarios_allowed": false,
+    "block_p_values": "raw plus BH across the two co-primary outcomes within scenario; descriptive only",
+    "original_stage3_BH_family_is_not_reopened": true,
+    "retain_all_registered_scenarios": true
+  },
+  "missingness_and_selection": {
+    "mi_m": 40,
+    "mi_rule": "reuse frozen outcome-specific completed covariates; do not impute outcomes, activity exposures, or survey design fields",
+    "pooling": "Rubin rules including a pooled two-df Intensity block test",
+    "selection_rule": "reuse frozen trimmed two-stage selection factors and combined MEC weights; estimated propensity weights treated as fixed",
+    "limitations": ["missing at random conditional on included predictors", "selection exchangeability conditional on measured predictors", "positivity", "propensity estimation uncertainty not propagated"]
+  },
+  "full_pipeline_bootstrap": {
+    "replicates": 200,
+    "seed": 26090103,
+    "survey_resampling": "survey_subbootstrap_Rao_Wu_n_minus_1",
+    "survey_package_type": "subbootstrap",
+    "mse_centering": true,
+    "resample_valid_days_within_participant": true,
+    "recompute_gradient_quantile_thresholds": true,
+    "gradient_histogram_log_bins": 1024,
+    "daily_gradient_reconstruction": "exact_from_sorted_valid_wake_minutes",
+    "histogram_role": "replicate-specific cohort quantile thresholds only",
+    "histogram_quantile_calibration": "multiplicative_to_frozen_exact_primary_limits",
+    "recompute_participant_equal_day_quantity": true,
+    "recompute_participant_equal_day_gradient": true,
+    "recompute_participant_equal_day_M60": true,
+    "recompute_exposure_standardization": true,
+    "refit_models": "primary parsimonious Quantity-plus-Intensity model for both co-primary outcomes",
+    "outcomes": ["total_fat", "trunk_fat"],
+    "retain_failed_replicates": true,
+    "minimum_successful_replicates_per_outcome": 190,
+    "variance": "survey replicate scale/rscales around the frozen point estimate; percentile interval also reported",
+    "calibration_gates": {
+      "full_sample_histogram_gradient_correlation_with_frozen": 0.995,
+      "full_sample_standardized_gradient_max_absolute_difference": 0.05,
+      "positive_control_quantity_and_M60_max_absolute_error": 1e-10,
+      "all_200_replicates_accounted_for_each_outcome": true
+    }
+  },
+  "robustness_dimensions": ["direction", "magnitude", "precision", "feature_correspondence", "sample_stability"],
+  "single_robust_flag_allowed": false,
+  "causal_language_allowed": false,
+  "input_hashes": {
+    "results/stage3/primary_models.rds": "37db71ae0e38ae34a87596d46a7acae0b18167a1b3db5866c1b3becee72ccfe6",
+    "results/stage2/quantity_intensity_features.parquet": "90c02b78a7e2007b2426d0591a6e8620eebee79cb8c5579b2121c36ba2c4dd64",
+    "results/stage2/frozen_activity_architecture.parquet": "b92f85ca35f935bf7deef0b0051ae0dc1c06ef10f65663e1c8df4fa5151ed9d8",
+    "metadata/exposure_freeze_sha256.csv": "10e8593a21e32fe61e65dc09f9e9ddc75967ab23c335bc01ce4627196dd2b86b",
+    "config/stage3_model_contract.json": "31da4d219a2509809f09470871e314c5bec77c5ab5a49aef3c91a9102d94bfe7",
+    "upstream/mi_total_fat.rds": "4e622100d1ad09b6ae67428fee2f30f1433a408dc004ccdda1fc152fb41b6f38",
+    "upstream/mi_trunk_fat.rds": "78a954532ee3607cae5e455668675b4fd02940da68442f1811e2b9c9ccb4cbcd",
+    "upstream/selection_weights.rds": "a5ac3f90110fced4798c87d101ffa015bcb1c1446fcb4788cb3f7ff12ea9006e"
+  },
+  "required_outputs": [
+    "results/stage5/sensitivity_matrix.csv",
+    "results/stage5/interaction_tests.csv",
+    "results/stage5/full_pipeline_bootstrap.csv.gz",
+    "results/stage5/bootstrap_failures.csv",
+    "results/stage5/robustness_summary.csv",
+    "reviews/stage_5_independent_review.md"
+  ]
+}

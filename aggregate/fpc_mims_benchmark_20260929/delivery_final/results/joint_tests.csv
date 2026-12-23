@@ -1,0 +1,43 @@
+statistic,numerator_df,denominator_df,p_raw,covariance_condition,status,scenario,outcome,model,comparison,n,method,m,p_holm_main,p_bh_exploratory
+10.7297431404682,1,12,0.00663364879626176,1,ESTIMABLE,complete_case,total_fat,M1,volume_vs_covariates,1496,,,,0.00884486506168234
+45.7639747698044,1,11,3.09516117782695e-05,1,ESTIMABLE,complete_case,total_fat,M2,peak60_given_volume,1496,,,,9.28548353348085e-05
+61.0613564379248,2,11,1.10731935622605e-06,16.1627206865502,ESTIMABLE,complete_case,total_fat,M2,conventional_vs_covariates,1496,,,,1.32878322747126e-05
+8.5583748365292,4,9,0.00390995320848211,4.45239284723223,ESTIMABLE,complete_case,total_fat,M3,fpc_vs_covariates,1496,,,,0.00670277692882648
+0.126399271543677,4,7,0.968126699785491,56.5600179272484,ESTIMABLE,complete_case,total_fat,M4,fpc_given_conventional,1496,,,1,
+25.8174730901313,2,7,0.000587888929433528,22.1447323947196,ESTIMABLE,complete_case,total_fat,M4,conventional_given_fpc,1496,,,,0.00117577785886706
+0.154072351313254,3,7,0.92377852539284,5.92636469661578,ESTIMABLE,complete_case,total_fat,M4,fpc234_given_conventional_fpc1,1496,,,,0.92377852539284
+45.4870231319481,1,11,3.18109400281834e-05,1,ESTIMABLE,wear_standardized,total_fat,M2,peak60_given_volume,1496,,,,6.36218800563668e-05
+60.6067014133392,2,11,1.14985906140992e-06,17.1812345950765,ESTIMABLE,wear_standardized,total_fat,M2,conventional_vs_covariates,1496,,,,9.19887249127936e-06
+0.421315060899642,4,7,0.789200294714983,63.1522576762206,ESTIMABLE,wear_standardized,total_fat,M4,fpc_given_conventional,1496,,,1,
+26.8591087404979,2,7,0.000520267375284394,27.3134691784182,ESTIMABLE,wear_standardized,total_fat,M4,conventional_given_fpc,1496,,,,0.000693689833712525
+0.539616420089252,3,7,0.670148835053466,6.76644033600776,ESTIMABLE,wear_standardized,total_fat,M4,fpc234_given_conventional_fpc1,1496,,,,0.765884382918246
+6.45430424770438,1,12,0.0259129219031349,1,ESTIMABLE,complete_case,trunk_fat,M1,volume_vs_covariates,1530,,,,0.0310955062837619
+46.2056771041271,1,11,2.96372002030216e-05,1,ESTIMABLE,complete_case,trunk_fat,M2,peak60_given_volume,1530,,,,9.28548353348085e-05
+52.3300822977851,2,11,2.39965515425696e-06,15.4639377432727,ESTIMABLE,complete_case,trunk_fat,M2,conventional_vs_covariates,1530,,,,1.43979309255418e-05
+7.31818858076288,4,9,0.00658638551033385,4.50517554103431,ESTIMABLE,complete_case,trunk_fat,M3,fpc_vs_covariates,1530,,,,0.00884486506168234
+0.139657029733628,4,7,0.962066216145017,64.4572223649634,ESTIMABLE,complete_case,trunk_fat,M4,fpc_given_conventional,1530,,,1,
+27.7169123796999,2,7,0.000471925393174636,33.4170285591439,ESTIMABLE,complete_case,trunk_fat,M4,conventional_given_fpc,1530,,,,0.00113262094361913
+0.180061344041597,3,7,0.906599503770021,7.43344965661958,ESTIMABLE,complete_case,trunk_fat,M4,fpc234_given_conventional_fpc1,1530,,,,0.92377852539284
+46.2867248701413,1,11,2.94032442300663e-05,1,ESTIMABLE,wear_standardized,trunk_fat,M2,peak60_given_volume,1530,,,,6.36218800563668e-05
+51.8734296113855,2,11,2.50660169543663e-06,16.4390861275053,ESTIMABLE,wear_standardized,trunk_fat,M2,conventional_vs_covariates,1530,,,,1.00264067817465e-05
+0.34495058916106,4,7,0.839778451325688,68.4432937436018,ESTIMABLE,wear_standardized,trunk_fat,M4,fpc_given_conventional,1530,,,1,
+28.4859198305942,2,7,0.000433393306723109,39.8373564302902,ESTIMABLE,wear_standardized,trunk_fat,M4,conventional_given_fpc,1530,,,,0.000693429290756974
+0.309400832108372,3,7,0.818236156805806,7.7664360387499,ESTIMABLE,wear_standardized,trunk_fat,M4,fpc234_given_conventional_fpc1,1530,,,,0.818236156805806
+41.5982420869535,1,11,4.74428436510417e-05,1,ESTIMABLE,selection_weighted,total_fat,M2,peak60_given_volume,1496,,,,0.000118607109127604
+55.771348007038,2,11,1.746139347037e-06,16.2910792221667,ESTIMABLE,selection_weighted,total_fat,M2,conventional_vs_covariates,1496,,,,1.68190202713689e-05
+7.69040791867564,4,9,0.00559653251532057,4.88354905692089,ESTIMABLE,selection_weighted,total_fat,M3,fpc_vs_covariates,1496,,,,0.00799504645045795
+0.160769275055409,4,7,0.951702577073393,56.3628604430173,ESTIMABLE,selection_weighted,total_fat,M4,fpc_given_conventional,1496,,,1,
+24.3033015170725,2,7,0.000707784197411883,22.5684610741048,ESTIMABLE,selection_weighted,total_fat,M4,conventional_given_fpc,1496,,,,0.0011796403290198
+0.19468232356341,3,7,0.896766709473367,5.90536870034146,ESTIMABLE,selection_weighted,total_fat,M4,fpc234_given_conventional_fpc1,1496,,,,0.896766709473367
+73.3362827786065,2,9.42407957785946,1.80009282310879e-06,16.2568656001178,ESTIMABLE,multiple_imputation,total_fat,M2,conventional_vs_covariates,1630,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,40,,4.66999950674535e-06
+10.7617841191129,4,7.49655297579825,0.0032799319492965,3.6738955815755,ESTIMABLE,multiple_imputation,total_fat,M3,fpc_vs_covariates,1630,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,40,,0.004373242599062
+0.222224320734521,4,5.59702388037131,0.915894323029884,51.5185444069629,ESTIMABLE,multiple_imputation,total_fat,M4,fpc_given_conventional,1630,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,40,1,
+41.6620593706537,1,11,4.71213019512557e-05,1,ESTIMABLE,selection_weighted,trunk_fat,M2,peak60_given_volume,1530,,,,0.000118607109127604
+48.8856573673057,2,11,3.36380405427377e-06,15.917831909923,ESTIMABLE,selection_weighted,trunk_fat,M2,conventional_vs_covariates,1530,,,,1.68190202713689e-05
+7.26351471662076,4,9,0.00674918648317719,4.84224337374024,ESTIMABLE,selection_weighted,trunk_fat,M3,fpc_vs_covariates,1530,,,,0.00843648310397149
+0.151685085640528,4,7,0.956262478111149,66.2412469849452,ESTIMABLE,selection_weighted,trunk_fat,M4,fpc_given_conventional,1530,,,1,
+25.1287871791303,2,7,0.000638892558746399,32.5119942711453,ESTIMABLE,selection_weighted,trunk_fat,M4,conventional_given_fpc,1530,,,,0.0011796403290198
+0.196635718207194,3,7,0.895445990657718,6.91636553157502,ESTIMABLE,selection_weighted,trunk_fat,M4,fpc234_given_conventional_fpc1,1530,,,,0.896766709473367
+69.2099691014584,2,9.41942636940493,2.33499975337267e-06,17.5148829278147,ESTIMABLE,multiple_imputation,trunk_fat,M2,conventional_vs_covariates,1668,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,40,,4.66999950674535e-06
+9.26152843482595,4,7.49451161689976,0.00517759596978532,4.45373838133964,ESTIMABLE,multiple_imputation,trunk_fat,M3,fpc_vs_covariates,1668,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,40,,0.00517759596978532
+0.0650128331869558,4,5.59610302258255,0.99007228530988,59.3578585668058,ESTIMABLE,multiple_imputation,trunk_fat,M4,fpc_given_conventional,1668,Approximate pooled Wald; mirrors frozen Stage7; sensitivity only,40,1,

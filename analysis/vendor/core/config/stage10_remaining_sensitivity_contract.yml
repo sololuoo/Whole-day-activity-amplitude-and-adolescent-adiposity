@@ -1,0 +1,79 @@
+version: 1.0.0
+status: FROZEN_BEFORE_STAGE10_OUTCOME_MODELS
+role: prespecified sensitivity analyses; never replace the frozen primary model
+primary_exposures:
+- fpc_svy_z1
+- fpc_svy_z2
+- fpc_svy_z3
+- fpc_svy_z4
+outcomes:
+  total_fat: DXDTOPF
+  trunk_fat: DXDTRPF
+common_rules:
+  analysis_sample: outcome-specific complete covariate cases unless explicitly stated
+  survey_design: full MEC design before domain subsetting
+  weight: WTMEC4YR
+  ids: SDMVPSU
+  strata: SDMVSTRA
+  lonely_psu: adjust
+  inference: design-based Wald F tests with model residual design degrees of freedom
+  joint_fpc_multiplicity: Holm across the two co-primary outcomes within each sensitivity variant
+  component_multiplicity: Benjamini-Hochberg within each prespecified variant
+  confidence_intervals: unadjusted 95 percent
+  gmm_models_fitted: false
+logit_outcome:
+  transformation: qlogis(fat_percentage / 100)
+  admissible_range: strictly greater than 0 and strictly less than 100
+  covariates: frozen full primary covariate set
+  purpose: outcome-scale sensitivity; coefficients remain on the logit-fat-fraction scale
+nonlinearity:
+  approach: one fPC at a time; other three fPCs remain linear
+  spline: natural cubic spline with 3 total df
+  internal_knots: survey-weighted tertiles in the frozen 1830-person exposure cohort
+  boundary_knots: observed minimum and maximum in the frozen exposure cohort
+  test: joint 2-df Wald F test of nonlinear basis terms
+  basis_construction: survey-weighted residualization of natural-spline basis against intercept and linear fPC
+  curve_grid: survey-weighted 10th, 25th, 50th, 75th, and 90th percentiles; centered at median
+influence:
+  extreme_fpc_definition: any absolute standardized fPC greater than 4
+  high_influence_definition: any absolute fPC DFBETAS greater than 2/sqrt(outcome-specific model n)
+  high_leverage_audit: hat value greater than 2*p/n
+  extreme_weight_audit: sampling weight above outcome-domain 99th percentile
+  exclusion_models:
+  - exclude extreme fPC observations
+  - exclude observations exceeding the prespecified fPC DFBETAS threshold
+  note: leverage and weight flags are audited but are not additional post-hoc exclusion rules
+integer_age:
+  definition: RIDAGEYR in 12 through 19
+  implementation: restrict the frozen exact-exam-age exposure cohort to screening-age-concordant participants
+  age_covariate: retain exact exam age natural spline among participants with frozen fPC scores
+  known_boundary: 27 frozen-exposure participants screened at age 11 are excluded
+  unavailable_group: 22 screening-age-eligible MEC participants lack exact exam month and frozen fPC scores; they cannot enter this sensitivity without rebuilding exposure processing
+cycle_consistency:
+  model: four fPC-by-cycle interactions in the combined two-cycle full survey design
+  formal_test: joint 4-df Wald F test per outcome; Holm across outcomes
+  cycle_slopes: linear contrasts from the same interaction model
+  separate_full_models: prohibited because each single cycle has insufficient design degrees of freedom for the full covariate model
+covariate_encoding:
+  complete_case_sample: same frozen primary complete-case domain within outcome
+  variants:
+    basic:
+      formula: fPC1-4 plus exact-age natural spline by sex, race/ethnicity, and cycle
+    pir_categorical:
+      categories:
+      - '[0,1)'
+      - '[1,2)'
+      - '[2,4)'
+      - '[4,5]'
+      other_covariates: frozen full primary set
+    pir_spline:
+      spline: natural cubic spline with 3 total df
+      internal_knots: survey-weighted tertiles among frozen exposure participants with observed PIR
+      boundary_knots:
+      - 0
+      - 5
+      other_covariates: frozen full primary set
+interpretation:
+- robustness is judged by effect direction, magnitude, confidence intervals, and joint tests; not by p-value agreement alone
+- no sensitivity result authorizes changing fPC number, direction, naming, primary covariates, or primary outcome scale
+- cross-sectional association only

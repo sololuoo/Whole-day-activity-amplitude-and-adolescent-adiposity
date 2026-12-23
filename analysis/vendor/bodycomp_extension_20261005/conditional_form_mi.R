@@ -1,0 +1,8 @@
+source('@STAGE_ROOT@/fpc_mims_benchmark_20260929/benchmark_utils.R');source('conditional_form.R');co<-jo<-list();options(survey.lonely.psu='adjust')
+for(y in c('logvat','ag')){valid<-f[[paste0('ok_',y)]]%in%TRUE;idx<-which(valid);mask<-valid&f$ok_fmi%in%TRUE;imp<-readRDS(paste0('private_derived/mi_',y,'.rds'));mods<-list(M2=list(),M4=list())
+ for(i in 1:40){zi<-mice::complete(imp,i);dd<-full;dd$variables$INDFMPIR[idx]<-zi$INDFMPIR;dd$variables$household_education_f[idx]<-factor(zi$household_education_f,levels=levels(full$variables$household_education_f));ds<-dd[mask,];for(id in c('M2','M4')){m<-svyglm(benchmark_formula(y,paste(C,'+ logheight + logfat + fat_nonlinear'),id),ds);model_sample_guard(m,ds,y);stopifnot(m$df.residual>0,qr(model.matrix(m))$rank==ncol(model.matrix(m)));mods[[id]][[i]]<-m}}
+ for(id in names(mods)){po<-pool_models(mods[[id]],if(id=='M4')fpc_terms else c('daily_mims_z','peak60_mims_z'));po$coef[,`:=`(outcome=y,model=id,scenario='total_fat_RCS_form_MI40',n=sum(mask))];co[[paste(y,id)]]<-po$coef;po$joint[,`:=`(outcome=y,model=id,scenario='total_fat_RCS_form_MI40',n=sum(mask))];jo[[paste(y,id)]]<-po$joint}
+ # CC fPC increment under corrected total-fat function; four residual survey df anticipated, actual audited.
+ ds<-full[mask&f$main_covariates_complete_encoded%in%TRUE,];m<-svyglm(benchmark_formula(y,paste(C,'+ logheight + logfat + fat_nonlinear'),'M4'),ds);model_sample_guard(m,ds,y);t<-as.data.table(wald_block(m,fpc_terms));t[,`:=`(outcome=y,model='M4',scenario='total_fat_RCS_form_CC',n=nrow(ds$variables))];jo[[paste(y,'CC')]]<-t
+}
+fwrite(rbindlist(co),'results/total_fat_form_mi_coefficients.csv');fwrite(rbindlist(jo,fill=TRUE),'results/total_fat_form_increment_tests.csv')
